@@ -1,0 +1,767 @@
+# What a player can be doing, and what comes after it. Change it, load the game again, and it is so.
+#
+# feet NAME        ways for the feet to go; each "way" line under it is one of them:
+#   way T: enter FROM TO WEAKEST STRONGEST, stay ..., plays ..., after TICKS, or TICKS from WAY WAY
+#                  T: where it goes, degrees from where he faces. A push of the stick this far off T, and this strong (0 to 1), chooses it;
+#                  another one keeps it; and its clips can be bent so far. Another way takes over once it was asked for longer than so
+#                  many ticks; from the ways named after "from" (counted from 0) than so many.
+# area NAME HAND COURT inner|outer   corners of where he may be: x z, x z, ... He turns along the inner one and never gets past the outer
+#
+# action NAME      then about it:
+#   clips          what the movements are asked for by
+#   feet, begins   the ways of the feet; and others for the tick it begins in
+#   pace           usual, run, last-steps or push: what says how fast its clips are played
+#   limit          the most of that when he is worn out, and when he is fresh. Without it there is none
+#   eases          he may slide
+#   settled        the first clip is not asked for twice
+#   thinks         what he attends to meanwhile: serves, aims, waits, receives
+#   area           where he may be
+#   when SIGNAL ACTION   what takes over; the first whose signal is given wins
+
+feet one-way
+  way 0: enter -180 180 0 1, stay -180 180 0 1, plays 0 0 0 0, after 0
+
+feet along-line
+  way 90: enter -90 90 0.2 1, stay -95 95 0.2 1, plays -40 40 0.2 1, after 0
+  way -90: enter -90 90 0.2 1, stay -95 95 0.2 1, plays 0 0 0.2 1, after 0
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 10
+
+feet returner
+  way 0: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 1 7
+  way -45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 0 2
+  way -90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 1 3
+  way -135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 2 4
+  way 180: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 3 5
+  way 135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 4 6
+  way 90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 5 7
+  way 45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 0 6
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet steps
+  way 0: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3, or 8 from 1 7
+  way -45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 0 2
+  way -90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 1 3
+  way -135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 2 4
+  way 180: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 3 5
+  way 135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 4 6
+  way 90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 5 7
+  way 45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays 0 0 1 1, after 3, or 8 from 0 6
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet jog
+  way 0: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3, or 8 from 1 7
+  way -45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3, or 8 from 0 2
+  way -90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3, or 8 from 1 3
+  way -135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3, or 8 from 2 4 9
+  way -180: enter 0 22.5 0.2 1, stay -8 30 0.2 1, plays -8 30 1 1, after 3, or 8 from 3 5 9
+  way 135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3, or 8 from 4 6 9
+  way 90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3, or 8 from 5 7
+  way 45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3, or 8 from 0 6
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+  way -180: enter -22.5 0 0.2 1, stay -30 8 0.2 1, plays -30 8 1 1, after 3, or 8 from 3 4 5
+
+feet run
+  way 0: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet rush-first
+  way 0: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -45: enter 0 22.5 0.2 1, stay 0 22.5 0.2 1, plays 0 22.5 1 1, after 3
+  way -90: enter -22.5 45 0.2 1, stay -22.5 45 0.2 1, plays -22.5 45 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 90: enter -45 22.5 0.2 1, stay -45 22.5 0.2 1, plays -45 22.5 1 1, after 3
+  way 45: enter -22.5 0 0.2 1, stay -22.5 0 0.2 1, plays -22.5 0 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet last-steps
+  way 0: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -45: enter -10 22.5 0.2 1, stay -18 30 0.2 1, plays -18 30 1 1, after 3
+  way -90: enter -35 35 0.2 1, stay -42 42 0.2 1, plays -42 42 1 1, after 3
+  way -135: enter -22.5 10 0.2 1, stay -30 18 0.2 1, plays -30 18 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 135: enter -10 22.5 0.2 1, stay -18 30 0.2 1, plays -18 30 1 1, after 3
+  way 90: enter -35 35 0.2 1, stay -42 42 0.2 1, plays -42 42 1 1, after 3
+  way 45: enter -22.5 10 0.2 1, stay -30 18 0.2 1, plays -30 18 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet slow-forehand
+  way 0: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet slow-forehand-first
+  way 0: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -45: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -90: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 90: enter -55 22.5 0.2 1, stay -55 22.5 0.2 1, plays -55 22.5 1 1, after 3
+  way 45: enter -22.5 0 0.2 1, stay -22.5 0 0.2 1, plays -22.5 0 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet slow-backhand
+  way 0: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet slow-backhand-first
+  way 0: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -45: enter 0 22.5 0.2 1, stay 0 22.5 0.2 1, plays 0 22.5 1 1, after 3
+  way -90: enter -22.5 55 0.2 1, stay -22.5 55 0.2 1, plays -22.5 55 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 90: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 45: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet volley-forehand
+  way 0: enter -35 22.5 0.2 1, stay -45 32.5 0.2 1, plays -45 32.5 1 1, after 3
+  way -45: enter -22.5 10 0.2 1, stay -32.5 20 0.2 1, plays -32.5 20 1 1, after 3
+  way -90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -32.5 32.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet volley-forehand-first
+  way 0: enter -35 22.5 0.2 1, stay -45 32.5 0.2 1, plays -45 32.5 1 1, after 3
+  way -45: enter -22.5 10 0.2 1, stay -32.5 20 0.2 1, plays -32.5 20 1 1, after 3
+  way -90: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 90: enter -55 22.5 0.2 1, stay -55 22.5 0.2 1, plays -55 22.5 1 1, after 3
+  way 45: enter -22.5 0 0.2 1, stay -22.5 0 0.2 1, plays -22.5 0 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet volley-backhand
+  way 0: enter -22.5 35 0.2 1, stay -32.5 45 0.2 1, plays -32.5 45 1 1, after 3
+  way -45: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -32.5 32.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 90: enter -22.5 22.5 0.2 1, stay -30 30 0.2 1, plays -30 30 1 1, after 3
+  way 45: enter -10 22.5 0.2 1, stay -20 32.5 0.2 1, plays -20 32.5 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+feet volley-backhand-first
+  way 0: enter -22.5 35 0.2 1, stay -32.5 45 0.2 1, plays -32.5 45 1 1, after 3
+  way -45: enter 0 22.5 0.2 1, stay 0 22.5 0.2 1, plays 0 22.5 1 1, after 3
+  way -90: enter -22.5 55 0.2 1, stay -22.5 55 0.2 1, plays -22.5 55 1 1, after 3
+  way -135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way -180: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 135: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 90: enter -22.5 22.5 0.2 1, stay -22.5 22.5 0.2 1, plays -22.5 22.5 1 1, after 3
+  way 45: enter -10 22.5 0.2 1, stay -20 32.5 0.2 1, plays -20 32.5 1 1, after 3
+  way 0: enter -180 180 0 0.2, stay -180 180 0 0.2, plays 0 0 0 0, after 5
+
+area serving right-handed right-court inner -1235 -225, -1235 -70, -1270 -70, -1270 -225
+area serving right-handed right-court outer -1235 -250, -1235 -45, -1270 -45, -1270 -250
+area serving right-handed left-court inner -1235 -255, -1235 -95, -1270 -95, -1270 -255
+area serving right-handed left-court outer -1235 -280, -1235 -70, -1270 -70, -1270 -280
+area serving left-handed right-court inner -1235 -225, -1235 -95, -1270 -95, -1270 -225
+area serving left-handed right-court outer -1235 -250, -1235 -70, -1270 -70, -1270 -250
+area serving left-handed left-court inner -1235 -255, -1235 -70, -1270 -70, -1270 -255
+area serving left-handed left-court outer -1235 -280, -1235 -45, -1270 -45, -1270 -280
+
+area court right-handed right-court inner -200 -630, -200 630, -1750 860, -1750 -860
+area court right-handed right-court outer -150 -680, -150 680, -1800 910, -1800 -910
+area court right-handed left-court inner -200 -630, -200 630, -1750 860, -1750 -860
+area court right-handed left-court outer -150 -680, -150 680, -1800 910, -1800 -910
+area court left-handed right-court inner -200 -630, -200 630, -1750 860, -1750 -860
+area court left-handed right-court outer -150 -680, -150 680, -1800 910, -1800 -910
+area court left-handed left-court inner -200 -630, -200 630, -1750 860, -1750 -860
+area court left-handed left-court outer -150 -680, -150 680, -1800 910, -1800 -910
+
+area returning right-handed right-court inner -1000 -600, -1000 -50, -1700 -50, -1700 -600
+area returning right-handed right-court outer -1000 -600, -1000 -50, -1700 -50, -1700 -600
+area returning right-handed left-court inner -1000 -600, -1000 -50, -1700 -50, -1700 -600
+area returning right-handed left-court outer -1000 -600, -1000 -50, -1700 -50, -1700 -600
+area returning left-handed right-court inner -1000 -600, -1000 -50, -1700 -50, -1700 -600
+area returning left-handed right-court outer -1000 -600, -1000 -50, -1700 -50, -1700 -600
+area returning left-handed left-court inner -1000 -600, -1000 -50, -1700 -50, -1700 -600
+area returning left-handed left-court outer -1000 -600, -1000 -50, -1700 -50, -1700 -600
+
+action stands-to-serve
+  clips MovesServeStart
+  feet one-way
+  pace usual
+  area serving
+  when may-walk walks-along-line
+
+action walks-along-line
+  clips 0x55906B9A
+  feet along-line
+  pace usual
+  thinks serves
+  area serving
+  when point-over point-is-over
+  when serve-stays-back serves
+  when serve-comes-in serves-and-comes-in
+
+action serves
+  clips BaselineServeSwing
+  feet one-way
+  pace usual
+  thinks serves aims
+  area court
+  when served recovers-in-steps
+  when point-over point-is-over
+
+action serves-and-comes-in
+  clips 0xFDEC1D92
+  feet one-way
+  pace usual
+  thinks serves aims
+  area court
+  when served recovers-in-steps
+  when point-over point-is-over
+
+action waits-for-serve
+  clips 0x40CF36C5
+  feet returner
+  pace push
+  limit 0.6 0.6
+  area returning
+  when point-over point-is-over
+  when leaves-line leaves-line
+
+action leaves-line
+  clips 0xAE9940C8
+  feet returner
+  pace usual
+  area returning
+  when point-over point-is-over
+  when new-ball steps-to-ball
+
+action recovers-in-steps
+  clips 0xAE9940C8
+  feet steps
+  pace last-steps
+  limit 0.5 1
+  thinks waits
+  area court
+  when point-over point-is-over
+  when new-ball steps-to-ball
+  when ready-again recovers-at-a-jog
+  when fast recovers-at-a-run
+  when in-front waits-at-net
+
+action recovers-at-a-jog
+  clips Jog
+  feet jog
+  pace last-steps
+  limit 0.8 1
+  thinks waits
+  area court
+  when point-over point-is-over
+  when new-ball jogs-to-ball
+  when ready recovers-in-steps
+  when fast recovers-at-a-run
+  when in-front jogs-at-net
+
+action recovers-at-a-run
+  clips Rush
+  feet jog
+  pace last-steps
+  limit 0 1
+  thinks waits
+  area court
+  when point-over point-is-over
+  when new-ball jogs-to-ball
+  when ready recovers-in-steps
+  when ready-again recovers-at-a-jog
+  when in-front runs-at-net
+
+action waits-at-net
+  clips 0xC7FF9C84
+  feet steps
+  pace last-steps
+  limit 1 1
+  thinks waits
+  area court
+  when point-over point-is-over
+  when new-ball steps-to-ball
+  when ready-again jogs-at-net
+  when fast runs-at-net
+  when at-baseline recovers-in-steps
+
+action jogs-at-net
+  clips Jog
+  feet jog
+  pace last-steps
+  limit 0.8 1
+  thinks waits
+  area court
+  when point-over point-is-over
+  when new-ball jogs-to-ball
+  when ready waits-at-net
+  when fast runs-at-net
+  when at-baseline recovers-at-a-jog
+
+action runs-at-net
+  clips Rush
+  feet run
+  pace last-steps
+  limit 0 1
+  thinks waits
+  area court
+  when point-over point-is-over
+  when new-ball jogs-to-ball
+  when ready waits-at-net
+  when ready-again jogs-at-net
+  when at-baseline recovers-at-a-run
+
+action steps-to-ball
+  clips 0xAE9940C8
+  feet steps
+  pace last-steps
+  limit 0.5 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when pass-volley-right lets-volley-pass-right
+  when pass-volley-left lets-volley-pass-left
+  when pass-ball-right lets-ball-pass-right
+  when pass-ball-left lets-ball-pass-left
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when step small-steps-to-ball
+  when run runs-to-ball
+  when stop stops-running
+
+action jogs-to-ball
+  clips Jog
+  feet jog
+  pace last-steps
+  limit 0.8 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when pass-volley-right lets-volley-pass-right
+  when pass-volley-left lets-volley-pass-left
+  when pass-ball-right lets-ball-pass-right
+  when pass-ball-left lets-ball-pass-left
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when step small-steps-to-ball
+  when run runs-to-ball
+  when stop stops-running
+
+action stops-running
+  clips 0xAE9940C8
+  feet steps
+  pace run
+  limit 1 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when pass-volley-right lets-volley-pass-right
+  when pass-volley-left lets-volley-pass-left
+  when pass-ball-right lets-ball-pass-right
+  when pass-ball-left lets-ball-pass-left
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action small-steps-to-ball
+  clips 0x6233006C
+  feet steps
+  pace run
+  limit 0.95 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when pass-volley-right lets-volley-pass-right
+  when pass-volley-left lets-volley-pass-left
+  when pass-ball-right lets-ball-pass-right
+  when pass-ball-left lets-ball-pass-left
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when run runs-to-ball
+  when stop stops-running
+
+action runs-to-ball
+  clips 0x0449CBC6
+  feet run
+  pace run
+  limit 1 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+
+action rushes-to-ball
+  clips 0x2A646DE5
+  feet run
+  begins rush-first
+  pace run
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action last-steps-forehand
+  clips 0xC709E68C
+  feet last-steps
+  pace run
+  limit 1 1
+  eases yes
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action last-steps-backhand
+  clips 0xA3652388
+  feet last-steps
+  pace run
+  limit 1 1
+  eases yes
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action slow-steps-forehand
+  clips 0x1B56EF23
+  feet slow-forehand
+  begins slow-forehand-first
+  pace run
+  limit 0.8 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action slow-steps-backhand
+  clips 0x7F3A2A27
+  feet slow-backhand
+  begins slow-backhand-first
+  pace run
+  limit 0.8 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action volley-steps-forehand
+  clips 0x261220D4
+  feet volley-forehand
+  begins volley-forehand-first
+  pace run
+  limit 1 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action volley-steps-backhand
+  clips 0x427EE5D0
+  feet volley-backhand
+  begins volley-backhand-first
+  pace run
+  limit 1 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action smash-steps-forehand
+  clips 0x6E66D7C9
+  feet run
+  pace run
+  limit 0.8 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action smash-steps-backhand
+  clips 0x0A0A12CD
+  feet run
+  pace run
+  limit 0.8 1
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when plant plants-last-step
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+  when slow-forehand slow-steps-forehand
+  when slow-backhand slow-steps-backhand
+  when volley-forehand volley-steps-forehand
+  when volley-backhand volley-steps-backhand
+  when fast rushes-to-ball
+  when smash-forehand smash-steps-forehand
+  when smash-backhand smash-steps-backhand
+  when stop stops-running
+  when step small-steps-to-ball
+  when run runs-to-ball
+
+action plants-last-step
+  clips InPositioning
+  feet one-way
+  pace usual
+  thinks receives
+  area court
+  when swing swings
+  when miss swings-at-nothing
+  when point-over point-is-over-in-play
+  when last-forehand last-steps-forehand
+  when last-backhand last-steps-backhand
+
+action swings
+  clips Swing
+  feet one-way
+  pace usual
+  thinks receives
+  area court
+  when point-over point-is-over-in-play
+  when swung recovers-in-steps
+
+action swings-at-nothing
+  clips Miss
+  feet one-way
+  pace usual
+  thinks receives
+  area court
+
+action lets-volley-pass-right
+  clips 0xFA5F0919
+  feet one-way
+  pace usual
+  thinks receives
+  area court
+  when point-over point-is-over-in-play
+
+action lets-volley-pass-left
+  clips 0xEB98BE8A
+  feet one-way
+  pace usual
+  thinks receives
+  area court
+  when point-over point-is-over-in-play
+
+action lets-ball-pass-right
+  clips 0x9C5BB04A
+  feet one-way
+  pace usual
+  thinks receives
+  area court
+  when point-over point-is-over-in-play
+
+action lets-ball-pass-left
+  clips 0xE91A2750
+  feet one-way
+  pace usual
+  thinks receives
+  area court
+  when point-over point-is-over-in-play
+
+action point-is-over
+  clips EOP
+  feet one-way
+  pace usual
+  area court
+
+action point-is-over-in-play
+  clips EOP
+  feet one-way
+  pace usual
+  thinks receives
+  area court

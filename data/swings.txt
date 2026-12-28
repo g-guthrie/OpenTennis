@@ -1,0 +1,119 @@
+# Which swings may be played for a shot, the first that suits and reaches the ball. Three lists for each kind of shot:
+# asked: the button was let go; big: the player waits for a big swing; in-time: there is still time for one.
+#
+# when              what has to be so for this swing; without it there is nothing to ask
+# or                played if there is no clip of the first
+# at-once           once asked for, it starts without waiting for a better moment
+#
+# reach-order       the sorts of clip that are tried for a swing, one after the other
+
+asked slice              SliceFollowNet when to-net at-once
+asked slice              SliceClay when far at-once
+asked slice              DropShot when drop-shot
+asked slice              SliceGoodReach when far-in-time
+asked slice              FlatBadReach when very-far-not-in-time
+asked slice              Slice
+asked slice              SliceReturn or FlatReturn when fast-ball at-once
+
+asked smash              Smash at-once
+
+asked flat-finesse       Fatality when puts-away at-once
+asked flat-finesse       FlatFollowNet when to-net
+asked flat-finesse       FlatPerfect when perfect
+asked flat-finesse       FlatClay when far
+asked flat-finesse       FlatGoodReach when far-in-time
+asked flat-finesse       FlatBadReach when very-far-not-in-time
+asked flat-finesse       FlatPower or FlatTooLate
+asked flat-finesse       FlatReturn when fast-ball
+
+asked flat-power         Fatality when puts-away at-once
+asked flat-power         FlatFollowNet when to-net
+asked flat-power         FlatPerfect when perfect
+asked flat-power         FlatClay when far
+asked flat-power         FlatGoodReach when far-in-time
+asked flat-power         FlatBadReach when very-far-not-in-time
+asked flat-power         FlatPower or FlatTooLate
+asked flat-power         FlatReturn when fast-ball
+
+asked volley             VolleyDropShot when drop-shot
+asked volley             VolleyForward when forward-volley at-once
+asked volley             VolleyStandard when good-volley
+asked volley             VolleySpectacular when spectacular
+asked volley             VolleyReflex
+
+asked volley-power       VolleyDropShot when drop-shot
+asked volley-power       VolleyForward when forward-volley at-once
+asked volley-power       VolleyPower when good-volley
+asked volley-power       VolleySpectacular when spectacular
+asked volley-power       VolleyReflex
+
+big slice                SliceFollowNet when to-net at-once
+big slice                SliceClay when far at-once
+big slice                SliceGoodReach when far at-once
+big slice                Slice
+big slice                SliceReturn or FlatReturn when fast-ball at-once
+
+big smash                Smash at-once
+
+big flat-finesse         Fatality when puts-away at-once
+big flat-finesse         FlatFollowNet when to-net at-once
+big flat-finesse         FlatClay when far at-once
+big flat-finesse         FlatPower or FlatTooLate
+big flat-finesse         FlatReturn when fast-ball at-once
+big flat-finesse         FlatGoodReach when far at-once
+big flat-finesse         FlatBadReach when very-far
+
+big flat-power           Fatality when puts-away at-once
+big flat-power           FlatFollowNet when to-net at-once
+big flat-power           FlatClay when far at-once
+big flat-power           FlatPower or FlatTooLate
+big flat-power           FlatReturn when fast-ball at-once
+big flat-power           FlatGoodReach when far at-once
+big flat-power           FlatBadReach when very-far
+
+big volley               VolleyDropShot when drop-shot
+big volley               VolleyForward when forward-volley at-once
+big volley               VolleyStandard
+big volley               VolleySpectacular when spectacular
+big volley               VolleyReflex
+
+big volley-power         VolleyDropShot when drop-shot
+big volley-power         VolleyForward when forward-volley at-once
+big volley-power         VolleyPower
+big volley-power         VolleySpectacular when spectacular
+big volley-power         VolleyReflex
+
+in-time slice            SliceFollowNet when to-net at-once
+in-time slice            SliceClay when far at-once
+in-time slice            FlatBadReach when very-far
+in-time slice            SliceGoodReach when far at-once
+in-time slice            Slice
+in-time slice            SliceReturn or FlatReturn when fast-ball at-once
+
+in-time smash            Smash at-once
+
+in-time flat-finesse     Fatality when puts-away at-once
+in-time flat-finesse     FlatFollowNet when to-net at-once
+in-time flat-finesse     FlatClay when far at-once
+in-time flat-finesse     FlatBadReach when very-far
+in-time flat-finesse     FlatGoodReach when far at-once
+in-time flat-finesse     FlatReturn when fast-ball at-once
+in-time flat-finesse     FlatTooLate or FlatPower when too-late
+
+in-time flat-power       Fatality when puts-away at-once
+in-time flat-power       FlatFollowNet when to-net at-once
+in-time flat-power       FlatClay when far at-once
+in-time flat-power       FlatBadReach when very-far
+in-time flat-power       FlatGoodReach when far at-once
+in-time flat-power       FlatReturn when fast-ball at-once
+in-time flat-power       FlatTooLate or FlatPower when too-late
+
+in-time volley           VolleyDropShot when drop-shot
+in-time volley           VolleySpectacular when spectacular
+in-time volley           VolleyReflex
+
+in-time volley-power     VolleyDropShot when drop-shot
+in-time volley-power     VolleySpectacular when spectacular
+in-time volley-power     VolleyReflex
+
+reach-order              8 7 6 5 4 3

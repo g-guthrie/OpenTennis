@@ -1,0 +1,10 @@
+{
+  // Cloudflare: see worker.js
+  "name": "tennis",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "COURT", "class_name": "Court" }] },
+  "migrations": [{ "tag": "one", "new_sqlite_classes": ["Court"] }]
+}

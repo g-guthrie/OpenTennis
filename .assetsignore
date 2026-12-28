@@ -1,0 +1,9 @@
+source
+server
+*.md
+*.command
+wrangler.jsonc
+.assetsignore
+.wrangler
+node_modules
+.DS_Store

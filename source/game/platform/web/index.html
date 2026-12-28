@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>OpenTennis</title>
+<meta name="description" content="OpenTennis · Play a 3D tennis match against the computer or another player.">
+<style>
+  html, body { margin: 0; height: 100%; background: #0c1116; overflow: hidden; font: 600 15px system-ui, sans-serif; color: #fff }
+  canvas { width: 100vw; height: 100vh; display: block; outline: none }
+  #call { position: fixed; top: 16%; width: 100%; text-align: center; font-size: 34px; text-shadow: 0 2px 8px #000; pointer-events: none }
+  #notice { position: fixed; bottom: 12%; width: 100%; text-align: center; font-size: 20px; text-shadow: 0 1px 6px #000; pointer-events: none }
+  #wait { position: fixed; inset: 0; background: #0c1116; display: grid; place-items: center; font-size: 20px }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left }
+  button:focus { outline: none }
+  #pause { position: fixed; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 8px; background: #0008; opacity: .55 }
+  #pause:hover { opacity: 1 }
+  #pause::before { content: ""; position: absolute; inset: 12px 13px; border: solid #fff; border-width: 0 5px }
+  #menu { position: fixed; inset: 0; background: linear-gradient(90deg, #070c14f2 0, #070c14d9 min(430px, 60%), #070c1466 100%); overflow: auto }
+  #menu.wide { background: #070c14e6 }
+  #menu[hidden], #pause[hidden] { display: none }
+  #page { box-sizing: border-box; min-height: 100%; padding: 5vh 5vw; display: flex; flex-direction: column; justify-content: center; max-width: 1100px }
+  .wide #page { margin: auto }
+  h1 { margin: 0 0 18px; font-size: 30px; letter-spacing: .02em; text-transform: uppercase }
+  .row { display: flex; justify-content: space-between; gap: 24px; width: min(430px, 88vw); box-sizing: border-box; padding: 11px 14px; font-size: 19px; border-left: 4px solid transparent }
+  .row.on { background: #ffffff1c; border-color: #f4ee2e }
+  .row span:last-child { color: #f4ee2e }
+  .row.small { font-size: 16px; padding: 7px 14px }
+  .notes { border-collapse: collapse; margin: 0 0 14px 14px; font-size: 14px }
+  .notes td, .notes th { padding: 3px 14px 3px 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums }
+  .notes td:first-child, .notes th:first-child { text-align: left; color: #fffb }
+  .notes th { color: #f4ee2e; padding-top: 9px }
+  #readout { position: fixed; right: 62px; top: 10px; padding: 5px 2px 5px 11px; border-radius: 8px; background: #070c1490; pointer-events: none }
+  #readout[hidden], #menu:not([hidden]) ~ #readout { display: none }
+  #readout .notes { margin: 0; font-size: 11px }
+  #readout .notes td, #readout .notes th { padding: 1px 10px 1px 0 }
+  .pick { display: flex; gap: 34px; align-items: flex-start; flex-wrap: wrap }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 92px)); gap: 7px }
+  .face { aspect-ratio: 1; border-radius: 5px; background: var(--faces) 0 0 / 500% 500%; position: relative; box-shadow: inset 0 0 0 1px #fff3 }
+  .face.on { box-shadow: 0 0 0 4px #f4ee2e }
+  .face i { position: absolute; left: 0; bottom: 0; padding: 1px 6px; font: 700 12px system-ui, sans-serif; background: #1d3a8f; border-radius: 0 5px 0 5px }
+  .face i.cpu { left: auto; right: 0; background: #111; border-radius: 5px 0 5px 0 }
+  .card { width: 260px }
+  .card h2 { margin: 0 0 12px; font-size: 25px }
+  .bar { display: grid; grid-template-columns: 84px 1fr 26px; gap: 10px; align-items: center; margin: 7px 0; font-size: 14px }
+  .bar div { height: 7px; background: #fff2; border-radius: 4px; overflow: hidden }
+  .bar b { display: block; height: 100%; background: #7bd13c }
+  .bar span:last-child { text-align: right }
+  #lab[hidden], #menu:not([hidden]) ~ #lab { display: none }
+  #lab { font-size: 13px }
+  body:has(#menu[hidden]):has(#lab:not([hidden])) #canvas { margin-left: 318px; width: calc(100vw - 636px) } /* the court between the levers */
+  #lab .side { position: fixed; top: 0; bottom: 0; width: 318px; box-sizing: border-box; padding: 12px 14px; background: #070c14e0; overflow: auto; scrollbar-width: thin }
+  #lab .side:first-child { left: 0 }
+  #lab .side:last-child { right: 0 }
+  #lab canvas { width: 290px; height: auto; touch-action: none; border-radius: 6px; cursor: grab }
+  #lab h2 { margin: 16px 0 5px; font-size: 13px; color: #fffb; font-weight: 700 }
+  #lab details { border-top: 1px solid #ffffff1c; padding: 5px 0 }
+  #lab details[open] { padding-bottom: 9px }
+  #lab summary { cursor: pointer; padding: 3px 0; font-weight: 650; list-style: none; display: flex; align-items: center; gap: 7px }
+  #lab summary::-webkit-details-marker { display: none }
+  #lab summary::before { content: "▸"; color: #fff8; width: 10px }
+  #lab details[open] summary { margin-bottom: 7px }
+  #lab details[open] summary::before { content: "▾" }
+  #lab summary b { margin-left: auto; color: #f4ee2e; font-variant-numeric: tabular-nums }
+  #lab .keys { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px }
+  #lab .keys button { padding: 5px 9px; border-radius: 5px; background: #ffffff1c }
+  #lab .keys button.on { background: #ffffff4a }
+  #lab .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 0 0 10px }
+  #lab .shots button { padding: 6px 0; border-radius: 5px; background: #ffffff14; text-align: center; border-bottom: 3px solid var(--tint) }
+  #lab .shots button.on { background: #ffffff40 }
+  #lab .number { display: grid; grid-template-columns: 1fr 56px 42px; gap: 1px 6px; align-items: center; margin: 0 0 7px }
+  #lab .number.changed span:first-child { color: #f4ee2e }
+  #lab .number.follows { opacity: .5 }
+  #lab .number input[type=range] { grid-column: 1 / 4; width: 100%; height: 14px; margin: 0; accent-color: #f4ee2e }
+  #lab .number input[type=number], #lab select { box-sizing: border-box; width: 100%; font: inherit; color: #fff; background: #ffffff14; border: 0; border-radius: 4px; padding: 2px 4px; text-align: right }
+  #lab .number i { font-style: normal; color: #fff9 }
+  #lab textarea { box-sizing: border-box; width: 100%; height: 160px; font: 12px ui-monospace, monospace; color: #fff; background: #ffffff14; border: 0; border-radius: 5px }
+  #lab p { margin: 6px 0; font-variant-numeric: tabular-nums; color: #fffd }
+</style>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="call"></div>
+<div id="notice"></div>
+<button id="pause" aria-label="Pause" hidden></button>
+<div id="menu" hidden><div id="page"></div></div>
+<div id="readout" hidden></div>
+<div id="lab" hidden></div>
+<div id="wait">Loading</div>
+<script>
+// Every file is asked for with a sum of what is in it: the browser may keep it for good, and a new one has another name.
+// tools/match/web_index.py puts the sums in here, and how the movements are cut.
+const SITE = { sums: {}, movements: {} };
+const at_site = file => file + "?v=" + (SITE.sums[file] || 0);
+document.documentElement.style.setProperty("--faces", `url(${at_site("data/faces.jpg")})`);
+for (const file of ["settings.js", "sound.js", "pictures.js", "files.js", "wires.js", "link.js", "notes.js", "menu.js", "lab.js", "keys.js", "match.js"]) {
+  const script = document.createElement("script");
+  script.src = at_site(file); script.async = false;
+  document.head.append(script);
+}
+</script>
