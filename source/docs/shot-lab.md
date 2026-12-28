@@ -1,74 +1,43 @@
-# The new game: its levers and its tuning factory
+# Shot rules and tuning in New
 
-"New" under "Game" in the pause menu: a game made of nothing but numbers, 652 levers, all of them on the screen while the match goes on (the Shot
-Lab). The original game is not touched by any of it. `tools/match/same.sh` plays both: 1,800 points of the original and 400 of this one, bit by
-bit the same. After it was tuned anew: `same.sh note`.
+Select **New** under **Pause → Game**. **Levers** opens the Shot Lab. See [all 652 settings](new-mode.md) for their defaults and ranges. [Original](what-decides.md) uses separate shot rules.
 
-## What every shot is for
+## Groundstrokes
 
-| shot | what it is | lives on | beaten by |
-|---|---|---|---|
-| Finesse flat | early and quick, takes the other one's speed along | power flat: it sends the speed back | power slice, finesse slice |
-| Finesse topspin | safe and angled, lifts low balls | both slices | power topspin, power flat |
-| Finesse slice | the floating recovery shot: 170 cm over the net, slow, deep, easy on the run. It buys time | whoever would rather end the point: it comes back once more | power flat and topspin, by one who stands well |
-| Power flat | lowest over the net, fastest: ends points | balls that sit up, slow topspin | finesse flat |
-| Power topspin | high over the net, heavy, kicks out of the comfortable height | finesse topspin, finesse flat | power slice |
-| Power slice | low and skidding, takes the ball away from the feet of a big swing | power topspin, flat shots | finesse topspin |
-
-Tapping is finesse, holding is power, and power has to be earned by standing still in time.
-
-## What makes a choice matter
-
-* **How it fails.** Bad timing takes from the speed and the spin that come off the racket and turns the way it leaves it a little up or down. Whether the
-  ball then lands long, short or in the net follows from its flight. So a shot that is meant to pass low over the net is a dangerous one.
-* **Gifts.** A badly timed ball is an easy one for the other player (`gifts`), whatever it was.
-* **What comes decides the window.** For each of the six shots there is how many frames each answer has for a perfect hit (`meets-...`), how precise and how
-  strong it is. A serve, a lob, a drop shot and a volley have their own number (`answered`).
-* **The body.** Height, reach, running and falling back take from each shot what suits it: a power flat hates low balls, a two-handed topspin hates reaching.
-
-## The computer
-
-`play/lab_mind.c`. It tries all six shots to nine places in its head, with the very numbers they fly by, then looks at the best six again: on time, a little
-early, a little late, and with and without going to the net. For each it sees twenty things (does the other one get there, how much time has he, is it to his
-backhand, is it short and in the middle, does it leave me out of position ...). What each is worth was learnt, not guessed: `factory/learn.py`.
-Because it goes by the lab's own numbers it plays accordingly when one is changed. It is off the ideal moment by 2 frames most often (`computer-timing`),
-where a person is off by 4 or 5.
-
-## The factory (`tools/match/factory`)
-
-| | |
+| Shot | How to use it |
 |---|---|
-| `build.sh` | builds `bench.c`: points between two hands, without a picture, about 30 a second |
-| `inspection.py` | thousands of points held against what the game promises: every shot has a clear enemy and a clear victim; perfect timing does not miss and bad timing does; none of 50 habits (each shot, each to five places, followed to the net, lobs, drop shots) beats one who chooses; also on clay, tired, with unsure and with very sure hands; the computer beats them all |
-| `learn.py` | teaches the thinking player: the bench stops at a ball, copies the match, plays another shot in every copy and on to the end of the point. Only the shot differs, so only the shot can explain who won |
-| `levers.py` | is every lever connected? Each is moved to both ends, and some points must go another way |
-| `desk.py` | points played by hand, by turns, many boards at a time. One sees what a player sees, chooses, and only then the dice say how early or late he lets go |
-| `tune.py` | a sheet of settings to try, and `--keep` to make them the usual ones |
-| `round.sh` | a sheet: read, learnt, inspected |
+| Finesse flat | Redirect a fast incoming ball using its pace. |
+| Finesse topspin | Lift a low ball or aim for a short angle. |
+| Finesse slice | Buy time to recover with a slower, floating reply. |
+| Power flat | Attack a comfortable ball. Low clearance leaves little room for error. |
+| Power topspin | Use pace and bounce to pressure the next contact. |
+| Power slice | Keep the bounce low to disrupt a full swing. |
 
-After any change of the usual numbers: `round.sh`, then some points at the desk. The inspection says that something is wrong, the desk says why.
+At the default settings, a tap lasts up to 11 ticks. Longer holds select power. A stationary player reaches full charge in 55 ticks, and the ring closes at 80%. Movement slows the fill rate. Find these controls under [all](new-mode.md#all).
 
-## Where it stood on 2026-12-26
+## Timing and contact
 
-`inspection.py --points 200`, of all points won if one plays nothing but the shot on the left and the other nothing but the one above:
+The incoming shot and the chosen reply select a matchup. The `meets-` fields set base Perfect windows. The `against-` and `strength-` fields adjust precision and strength. Contact height, reach, movement and fatigue can affect the result. The `gifts` setting controls how much a mistimed shot helps the next player.
 
-| | tf | tt | ts | hf | ht | hs | all |
-|---|---|---|---|---|---|---|---|
-| finesse flat | | 39 | 36 | 72 | 42 | 30 | 44 |
-| finesse topspin | 61 | | 60 | 38 | 30 | 90 | 56 |
-| finesse slice | 64 | 40 | | 32 | 49 | 60 | 49 |
-| power flat | 28 | 62 | 68 | | 61 | 41 | 52 |
-| power topspin | 58 | 70 | 51 | 39 | | 34 | 51 |
-| power slice | 70 | 10 | 40 | 59 | 66 | | 49 |
+For groundstrokes, the hitting wing supplies the stroke rating. The separate Power rating belongs to Original. In New, power shots still depend on preparation. Timing errors can change launch direction, speed and spin, which affect where the ball lands.
 
-One who chooses, with a person's hands, wins 53 to 85 in a hundred against each of 50 habits (the sampling error is about 4). The computer wins 73 to 100
-against everybody, 75 against the one who chooses. At the desk: 10 points to 0 against heavy topspin and power flat habits, 2 to 5 against the computer.
+## Testing changes
 
-Not yet as it should be: somebody who hits drop shots all the time still wins 47 in a hundred against one who chooses, always power topspin to the open side
-45; and all of it is for players of about the same rating as the first two of `players.txt`.
+The [tuning factory](../tools/match/factory/) runs points without the renderer. Run these commands from the repository root with Clang installed.
 
-## No rating for power (2026-12-26)
+```sh
+cd source
+sh tools/match/factory/build.sh
+work/match/factory/bench words
+work/match/factory/bench packs points 10 any any
+```
 
-A shot is as fast as the stroke is good: the forehand's rating, or the backhand's. Serve, return, volley and smash, which the original's rules make partly
-of the power rating, go by their own rating here (`skill_of_stroke` in `play/lab_play.c`). The slowest, the usual and the best player hit as fast as before. Not as it should be: the best power flat, fully charged, comes to 180 km/h (`bench PACKS tables`), where 163 was meant. Played before and
-after on the same 800 points each, one who chooses wins 56 to 74 in a hundred against six habits, 58 to 72 before. The original keeps the rating.
+| Tool | Purpose |
+|---|---|
+| `bench.c` | Run points and compare alternative replies from the same situation. |
+| `desk.py` | Choose shot and aim before the simulated timing error is drawn. |
+| `inspection.py` | Test shot matchups and repeated strategies under different conditions. |
+| `levers.py` | Check whether changing a field changes simulated outcomes. |
+| `learn.py` | Estimate decision weights from alternative shots and point outcomes. |
+| `tune.py` | Convert a settings sheet to a test configuration. Its `--keep` option updates defaults. |
+| `round.sh` | Run a tuning, learning and inspection cycle. |

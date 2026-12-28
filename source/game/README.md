@@ -1,6 +1,6 @@
-# game/
+# OpenTennis engine
 
-A tennis match in plain C11. It needs the C math library and its own data files, nothing else; only `platform/` knows a machine.
+The C engine runs both [Original](../docs/what-decides.md) and [New](../docs/shot-lab.md). Keyboard and touch input enter through [the browser adapter](platform/web/main.c).
 
 ## One frame, from a key to the picture
 
@@ -55,26 +55,19 @@ browser's dice. Every second both compare `match_mark()`. The second player is s
 
 ## Changing the game
 
-Most changes need no C. These are text files that say themselves how they go; a mistake in one is named with its line when the game starts.
+Edit the source files below, then [rebuild the browser game](../../README.md#rebuild).
 
-| File | What it decides |
+| Source | What it controls |
 |---|---|
-| `players.txt` | who plays, and how good they are at what |
-| `tuning.txt` | movement, timing, charge, serves |
-| `shots.txt`, `targets.txt`, `swings.txt` | how each shot flies, where it is aimed, which swings may be played |
-| `actions.txt` | what a player can do, and what leads from one to the next |
-| `sounds/*.txt` | which clips a sound is, and how loud: `all.txt` for every court, one more for each |
-| `rules/shots/*.c` | what makes each shot of the original good or bad: a table per shot |
-| `play/lab_words.c` | every lever of the new game, a line each, with what is usual. All of them can be moved on the screen while it is played |
+| [players.txt](../packs/players.txt) | Roster, ratings, handedness and player styles |
+| [tuning.txt](../packs/tuning.txt) | [150 native settings](../docs/tuning-reference.md) for movement, timing, serves and other engine behavior |
+| [actions.txt](../packs/actions.txt) and [swings.txt](../packs/swings.txt) | Movement transitions and available swings |
+| [shots.txt](../packs/shots.txt), [targets.txt](../packs/targets.txt) and [shot rules](rules/shots/) | Original shot behavior and target data |
+| [lab_words.c](play/lab_words.c) | [652 New settings](../docs/new-mode.md) and defaults |
+| [Sound lists and clips](../packs/sounds/) | Match audio |
 
-The movements are in `moves.ts4l` (which there are and what fits what) and `recordings.ts4r` (how they look), the players' models in `players/`, the courts in `courts/`.
-Court names are in `platform/web/settings.js`.
+The [packs](../packs/) include player and court models, movement definitions in `moves.ts4l`, animation recordings in `recordings.ts4r` and optimized versions in `light/`.
 
-## Before and after every change
+## Regression checks
 
-    tools/match/same.sh note     # note how it plays now: 1,800 points of the original and 400 of the new game, every bone in every tick
-    tools/match/check_sounds.c   # what a match would sound like, and whether every sound is there
-    tools/match/same.sh          # after the change: "the same", or the first point that differs
-    tools/match/online.sh        # two computers over bad lines: "the same match", five times
-
-[Build and play instructions](../../README.md)
+From `source/`, run `sh tools/match/same.sh note` before a change to record a baseline. Run `sh tools/match/same.sh` afterward to compare 1,800 Original points and 400 New points. Run `sh tools/match/online.sh` to test multiplayer synchronization.

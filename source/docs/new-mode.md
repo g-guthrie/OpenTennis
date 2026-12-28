@@ -1,6 +1,15 @@
 # New mode settings
 
-All 652 fields exported by the desktop game. Open **Pause → Game → New → Levers**. The table gives factory defaults before any saved changes. Each setting uses the scope in its heading followed by the field name. In a matchup the heading gives the response and the field identifies the incoming shot.
+Choose **Pause → Game → New**, then open **Levers**. These 652 fields apply to New on desktop and mobile. The defaults come from [lab_words.c](../game/play/lab_words.c). Saved settings may differ.
+
+The heading gives the scope and the first column gives the field. For example, `all full` sets the number of ticks a stationary player needs for full charge. In a matchup, the heading gives your reply and the field names the incoming shot.
+
+- **Finesse** — [flat](#tap-flat), [topspin](#tap-topspin), [slice](#tap-slice)
+- **Power** — [flat](#held-flat), [topspin](#held-topspin), [slice](#held-slice)
+- **Shared within New** — [all](#all)
+- **Other shots** — [serve](#serve), [second serve](#second-serve), [return](#return), [volley](#volley), [lob](#lob), [drop](#drop), [smash](#smash)
+
+[New gameplay and testing](shot-lab.md) · [Native engine settings](tuning-reference.md)
 
 ## tap-flat
 

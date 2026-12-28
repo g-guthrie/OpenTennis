@@ -21,12 +21,16 @@ Connect the Mac and iPhone to the same trusted Wi-Fi. Double-click `start-mobile
 - Pause to select players, change courts or switch between Original and New. In **Touch controls**, adjust size, opacity, dead zone, travel, insets and floating behavior. In New, **Levers** opens the tuning panel.
 - Touch controls appear automatically on phones. Append `?mobile` to the game address to preview them on a desktop. Online opponents should run the same build.
 
-## Tuning and gameplay
+## Which settings affect my match?
 
-- [Full tuning reference](source/docs/tuning-reference.md) including [the 150 native tuning keys](source/docs/tuning-reference.md#native-tuning-index). The reference also describes other experimental versions and their different defaults.
-- [All 652 fields in this build’s New mode](source/docs/new-mode.md) with defaults, units and ranges.
-- [Shot Lab and tuning factory](source/docs/shot-lab.md) and [what decides an Original point](source/docs/what-decides.md).
-- [Engine guide](source/game/README.md) and [editable native tuning data](source/packs/tuning.txt).
+Choose **Original** or **New** under **Pause → Game**. Desktop and mobile use the same rules.
+
+| Mode | Where to look |
+|---|---|
+| **Original** | [How a point works](source/docs/what-decides.md) covers the timing, charge, shot selection and error rules. |
+| **New** | Open **Pause → Levers** for live tuning. See the [652 settings and defaults](source/docs/new-mode.md) or the [shot and testing guide](source/docs/shot-lab.md). |
+
+Both modes use the [engine](source/game/README.md). Its [150 native tuning keys](source/docs/tuning-reference.md#native-tuning-index) cover movement, contact, serving and other mechanics. New has its own shot timing and meter settings. Changing a lever in New leaves Original unchanged.
 
 ## Multiplayer
 

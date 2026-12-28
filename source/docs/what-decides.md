@@ -1,9 +1,6 @@
-# What decides a point
+# How a point works in Original
 
-What the game takes in to settle each thing that matters in a point: how well a ball is hit, how hard, whether it stays in, how a
-player runs. Read from the code on 2026-12-26; the file that does it stands beside each. Nothing here is a plan or a wish.
-
-60 ticks are a second. "Ease", "quality" and the like go from 0 to 1.
+This guide covers **Original**. For **New**, see [shot rules and tuning](shot-lab.md). The game runs at 60 ticks per second. Ease and quality range from 0 to 1. Source paths below are relative to [source/game](../game/).
 
 ## The chain of one shot
 
@@ -98,15 +95,13 @@ Nearly everything about body and ball goes in here, and only then meets the timi
 | low slice of one with that talent | costs up to 0.3 |
 | heavy topspin of the other one | costs 0.1 to 0.2 |
 | full charge | costs 0.05 to 0.15 |
-| **how far and how fast he ran** | **meant to cost up to 0.6, does nothing: next section** |
+| **how far and how fast he ran** | No direct distance penalty in normal play. See below. |
 
-### Running costs a ground stroke nothing
+### Running and shot ease
 
-The penalty for a long run is written for 300 to 600, which must be centimetres. The number it is given is in metres, so it would have
-to be a run of 300 metres. It is 0 for every ball. This is so in the original too: the function that measures the run was proven equal to
-the original's (8868E248), and so were the rules that read it. We kept it.
+The distance penalty uses thresholds of 300 and 600, but the run distance is supplied in meters. Ordinary runs on a tennis court never reach the lower threshold.
 
-It holds for the nine ground strokes, the drop shot and the lob. The following do count the run, because they were written for metres:
+This applies to the nine groundstrokes, drop shot and lob. Other calculations still use movement.
 
 - volleys and risk shots, by `difficulty`: 2 to 6 m, 2 to 6 m/s, and how well he likes the place
 - the chance of the net for slice and topspin: 2 to 8 m, 2 to 6 m/s
@@ -185,5 +180,5 @@ shot, vigor, the score, and dice.
 
 ## Everything a player carries
 
-`game/play/state.h` is the whole list, one record in named groups. A rule is handed that record for both players, and besides it the
+`play/state.h` is the whole list, one record in named groups. A rule is handed that record for both players, and besides it the
 computer's own numbers, the talents, the labels of the clip that swings, the ball's place, and the hits of the rally (`Among` in `rules/rules.h`).
