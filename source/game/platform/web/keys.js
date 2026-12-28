@@ -1,4 +1,5 @@
 // The keyboard, the window and the pause button.
+const touchMode = new URLSearchParams(location.search).has("mobile") || navigator.maxTouchPoints > 0 && matchMedia("(pointer: coarse)").matches;
 const canvas = $("canvas");
 const down = new Set(); // the keys that are held
 
@@ -12,7 +13,7 @@ function tell_keys() {
   Module.keysDown = held_in(are_two_here() ? TOGETHER[Link.seat()] : kept.keys);
   if (are_two_here()) Link.held(held_in(TOGETHER[1 - Link.seat()]));
 }
-const forget_keys = () => { down.clear(); tell_keys(); };
+const forget_keys = () => { down.clear(); Module.touch?.reset(); tell_keys(); };
 
 addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.target.matches?.("textarea")) return;
@@ -37,8 +38,9 @@ canvas.addEventListener("pointerdown", () => canvas.focus());
 $("pause").onclick = pause;
 
 function fit() {
-  canvas.width = Math.max(1, canvas.clientWidth) * devicePixelRatio;
-  canvas.height = canvas.clientHeight * devicePixelRatio;
+  const scale = touchMode ? Math.min(devicePixelRatio, 2, 1600 / Math.max(1,canvas.clientWidth), 1080 / Math.max(1,canvas.clientHeight)) : devicePixelRatio;
+  canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
+  canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
   if (screen) Module._choose_view(kept.camera); // nothing else draws while the match is paused
 }
 new ResizeObserver(fit).observe(canvas); // the window, or the levers beside it

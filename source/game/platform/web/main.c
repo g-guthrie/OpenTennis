@@ -112,8 +112,11 @@ static float picture_shape(void)
 
 static CourtPad pad_of(unsigned k)
 {
-    return (CourtPad){ .right = (float)(!!(k & KEY_RIGHT) - !!(k & KEY_LEFT)),
-        .up = (float)(!!(k & KEY_UP) - !!(k & KEY_DOWN)),
+    // The lower 11 bits stay keyboard-compatible. Two optional signed axes
+    // travel with the input tick, including online replay and prediction.
+    const bool analog = (k & (1u << 27)) != 0;
+    return (CourtPad){ .right = analog ? ((int)((k >> 11) & 255) - 127) / 127.f : (float)(!!(k & KEY_RIGHT) - !!(k & KEY_LEFT)),
+        .up = analog ? ((int)((k >> 19) & 255) - 127) / 127.f : (float)(!!(k & KEY_UP) - !!(k & KEY_DOWN)),
         .flat = k & KEY_FLAT,
         .topspin = k & KEY_TOPSPIN,
         .slice = k & KEY_SLICE,
@@ -471,6 +474,14 @@ EMSCRIPTEN_KEEPALIVE void run_ticks(int count)
 {
     while (count-- > 0 && tick()) {}
     draw();
+}
+
+// Read the exact same local player and charge that the court HUD shows.
+EMSCRIPTEN_KEEPALIVE float touch_meter(int threshold)
+{
+    if (!shown) return 0;
+    const CourtPlayer *p = &shown->who[0].now;
+    return threshold ? p->red_from : p->charge;
 }
 
 EMSCRIPTEN_KEEPALIVE float state(int what)

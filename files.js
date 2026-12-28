@@ -145,6 +145,7 @@ async function start() {
   wait_text.remove();
   $("pause").hidden = false;
   canvas.focus();
+  Module.touch?.ready(asked);
   load_the_rest(places[MOVEMENTS], have);
   sharp.then(() => Sound.load("all", "all")).catch(() => {}).then(court_sounds);
   if (asked.has("join")) Link.join(asked.get("join"));
@@ -180,7 +181,7 @@ async function load_the_rest(place, have) {
 var Module = {
   canvas: $("canvas"),
   keysDown: 0,
-  keysNow: () => Link.keys(),
+  keysNow: () => Link.keys() | (Module.touch?.sample() || 0),
   locateFile: (path, base) => base + at_site(path),
   showCall(call) { if ($("call").textContent !== call) $("call").textContent = call; },
   onRuntimeInitialized: () => start().catch(e => { wait_text.textContent = "Sorry: " + e.message; }),

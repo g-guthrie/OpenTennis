@@ -19,7 +19,7 @@ const APPLY = {
   assist: yes => Module._assist_movement(yes),
   glow: yes => Module._glow_ball(yes),
   sound: level => Sound.loud(LOUDNESS[level]),
-  game: is_new => { Lab.tells(); Module._play_new_game(is_new); Notes.show(); is_new ? Lab.open() : Lab.close(); },
+  game: is_new => { Lab.tells(); Module._play_new_game(is_new); Notes.show(); is_new && !Module.touch ? Lab.open() : Lab.close(); },
 };
 
 // A row that turns through what there is to choose.
@@ -62,7 +62,8 @@ function asks_for_online() {
 const together_rows = () => [
   { label: "Resume", press: resume },
   choice("Camera", "camera"),
-  { label: "Controls", press: () => go("keys") },
+  ...(Module.touch ? [{ label: "Touch controls", press: Module.touch.configure }] : []),
+  { label: Module.touch ? "Keyboard" : "Controls", press: () => go("keys") },
   choice("Stamina Bars", "bars"),
   choice("Scoreboard", "scoreboard"),
   choice("Sound", "sound"),
@@ -86,7 +87,8 @@ const SCREENS = {
     { label: "Statistics", press: () => go("notes") },
     choice("Camera", "camera"),
     choice("Court", "court", turns_court, next_court === null ? "" : " …"),
-    { label: "Controls", press: () => go("keys") },
+    ...(Module.touch ? [{ label: "Touch controls", press: Module.touch.configure }] : []),
+  { label: Module.touch ? "Keyboard" : "Controls", press: () => go("keys") },
     choice("Stamina Bars", "bars"),
     choice("Scoreboard", "scoreboard"),
     choice("Sound", "sound"),
@@ -111,6 +113,7 @@ const SCREENS = {
 
 function show() {
   menu.className = screen === "players" ? "wide" : "";
+  page.dataset.view = screen;
   if (screen === "players") return show_players();
   const { title, rows, is_small, table } = SCREENS[screen]();
   page.replaceChildren(element("h1", "", title), ...(table ? [table] : []), ...rows.map((row, i) => {
@@ -142,8 +145,8 @@ function face(pro, i) {
   button.style.backgroundPosition = 25 * (i % ACROSS) + "% " + 25 * Math.floor(i / ACROSS) + "%";
   if (chosen[0] === i) button.append(element("i", "", "P1"));
   if (chosen[1] === i) button.append(element("i", "cpu", "CPU"));
-  button.onpointermove = () => { if (at !== i) { at = i; show(); } };
-  button.onclick = () => { at = i; pick(); };
+  button.onpointermove = e => { if (e.pointerType === "mouse" && at !== i) { at = i; show(); } };
+  button.onclick = () => { at = i; Module.touch ? show_players() : pick(); };
   return button;
 }
 
@@ -156,11 +159,19 @@ function rating(value, i) {
 }
 
 function show_players() {
-  const pick = element("div", "pick"), grid = element("div", "grid"), card = element("div", "card");
+  const selection = element("div", "pick"), grid = element("div", "grid"), card = element("div", "card");
   grid.append(...pros.map(face));
   card.append(element("h2", "", pros[at].name), ...pros[at].rated.map(rating).filter((_, i) => !kept.game || RATED[i] !== "Power"));
-  pick.append(grid, card);
-  page.replaceChildren(element("h1", "", is_busy ? "Loading" : picks ? "Choose the opponent" : "Choose your player"), pick);
+  if (Module.touch && !is_busy) {
+    const actions = element("div", "player-actions");
+    const back = element("button", "", "Back"), next = element("button", "", picks ? "Play match" : "Select");
+    back.onclick = leave_players;
+    next.onclick = pick;
+    actions.append(back, next);
+    card.append(actions);
+  }
+  selection.append(grid, card);
+  page.replaceChildren(element("h1", "", is_busy ? "Loading" : picks ? "Choose the opponent" : "Choose your player"), selection);
   model(at).bytes.catch(() => {}); // so that it is there once it is chosen
 }
 
@@ -242,6 +253,7 @@ const ENTERS = ["Enter", "Space", "NumpadEnter"];
 const STEPS = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
 
 function menu_key(code) {
+  if (document.body.classList.contains("arrange")) { if (code === "Escape") page.querySelector(".touch-header button:last-child").click(); return; }
   if (listens) return learn_key(code);
   if (is_busy) return;
   const [across, down] = STEPS[code] || [0, 0], enters = ENTERS.includes(code);

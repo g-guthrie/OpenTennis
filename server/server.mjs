@@ -128,4 +128,4 @@ async function meets(request, line, early) {
 
 createServer((request, reply) => answer(request, reply).catch(() => reply.headersSent ? reply.destroy() : reply.writeHead(500).end()))
   .on("upgrade", (request, line, early) => { line.on("error", () => {}); meets(request, line, early).catch(() => line.destroy()); })
-  .listen(PORT, process.env.HOST, () => console.log(`http://localhost:${PORT}/${WORD ? "" : "   (no WORD: everybody who finds it may come in)"}`));
+  .listen(PORT, process.env.HOST, () => console.log(`http://${process.env.HOST || "localhost"}:${PORT}/${WORD ? "" : "   (no WORD: everybody who finds it may come in)"}`));

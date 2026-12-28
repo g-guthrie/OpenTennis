@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OpenTennis">
+<meta name="theme-color" content="#091521">
 <title>OpenTennis</title>
 <meta name="description" content="OpenTennis · Play a 3D tennis match against the computer or another player.">
 <style>
@@ -75,6 +78,93 @@
   #lab textarea { box-sizing: border-box; width: 100%; height: 160px; font: 12px ui-monospace, monospace; color: #fff; background: #ffffff14; border: 0; border-radius: 5px }
   #lab p { margin: 6px 0; font-variant-numeric: tabular-nums; color: #fffd }
 </style>
+<style>
+  .phone { --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px); --sb:env(safe-area-inset-bottom,0px); -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; overscroll-behavior:none }
+  .phone #canvas { height:100dvh; touch-action:none }
+  .phone #pause { z-index:5; right:calc(var(--sr) + 9px); top:9px; width:44px; height:44px; border-radius:50%; background:#07172980; border:1px solid #ffffff55; opacity:.9; touch-action:manipulation }
+  .phone #pause::before { inset:13px 14px }
+  .phone #readout { top:6px; right:calc(var(--sr) + 57px); max-width:52vw; overflow:auto }
+  .phone #call { font-size:24px }
+  .phone #notice { font-size:14px; left:28%; right:28%; bottom:16% }
+  .phone #menu { padding:env(safe-area-inset-top) var(--sr) var(--sb) var(--sl); z-index:10; background:linear-gradient(105deg,#031221f7,#0c1b2adb 63%,#0914238c); overscroll-behavior:contain }
+  .phone #page { padding:16px 22px; margin:auto; min-height:100%; justify-content:flex-start; gap:5px }
+  .phone h1 { font-size:20px; letter-spacing:.04em; margin-bottom:7px }
+  .phone .row { font-size:15px; align-items:center; background:#ffffff0b; border-radius:7px; width:100%; min-height:43px; padding:7px 11px; gap:6px; border-left:0; touch-action:manipulation }
+  .phone .row.on { background:#ffffff23 }
+  .phone .row span+span { text-align:right; font-size:13px; color:#dbff72 }
+  .phone #page[data-view=main] { display:grid; grid-template-columns:1fr 1fr; align-content:start; max-width:850px }
+  .phone #page[data-view=main] h1 { grid-column:span 2 }
+  .phone #page[data-view=main] .row:first-of-type, .phone .player-actions button:last-child { background:#dafe69; color:#11241c; font-weight:750 }
+  .phone #page[data-view=players] { max-width:740px; padding-top:8px }
+  .phone .pick { flex-wrap:nowrap; gap:20px; justify-content:center }
+  .phone .grid { flex:none; grid-template-columns:repeat(5,clamp(43px,min(9vw,15dvh),74px)); gap:5px }
+  .phone .face { min-width:0; touch-action:manipulation }
+  .phone .face.on { box-shadow:0 0 0 3px #dcff69 }
+  .phone .face i { font-size:10px; padding:0 3px }
+  .phone .card { width:min(34vw,288px); position:sticky; top:12px }
+  .phone .card h2 { font-size:20px }
+  .phone .bar { grid-template-columns:65px 1fr 21px; font-size:12px; margin:5px 0 }
+  .phone .player-actions { display:flex; gap:6px; margin-top:12px }
+  .phone .player-actions button,.touch-header button { background:#ffffff1a; padding:11px; border-radius:9px; text-align:center; flex:1; font-size:14px; touch-action:manipulation }
+  .phone #lab:not([hidden]) { display:flex; position:fixed; inset:0; background:#091624; padding:0 var(--sr) var(--sb) var(--sl); overflow:auto; z-index:6 }
+  .phone #lab .side { position:relative; inset:auto; flex:1 0 305px; box-sizing:border-box; padding:10px 7px; overscroll-behavior:contain }
+  .phone #lab .keys button { min-height:38px }
+  .phone #lab input,.phone #lab textarea { font-size:16px; user-select:text; -webkit-user-select:text }
+  body.phone:has(#lab:not([hidden])) #canvas { margin:0; width:100vw }
+  .phone #lab .side:first-child .keys:first-child { position:sticky; top:0; z-index:1; background:#112535 }
+  #pad { position:fixed; inset:0; touch-action:none; pointer-events:none; opacity:var(--alpha); z-index:2; color:white; --edge:max(var(--sb),var(--base),9px) }
+  #menu:not([hidden]) ~ #pad, #lab:not([hidden]) ~ #pad { display:none }
+  #pad .steer { position:absolute; inset:0 52% 0 0; pointer-events:auto; touch-action:none }
+  #pad .stick { position:absolute; bottom:calc(var(--edge) + 8em); left:calc(var(--sl) + var(--left) + 5em); width:138em; height:138em; border:2em solid #ffffff97; box-sizing:border-box; border-radius:50%; background:radial-gradient(circle,#0513224a 32%,#06152186 90%); box-shadow:0 2px 12px #0003,inset 0 0 0 6em #ffffff11 }
+  #pad .stick i { position:absolute; inset:30%; border-radius:50%; border:2em solid #fffd; background:linear-gradient(135deg,#f4fcffae,#b3cbdb5b); box-shadow:0 4px 9px #07182855 }
+  #pad .stick b { position:absolute; inset:5% 47%; display:flex }
+  #pad .stick b:after { content:""; width:100%; height:100%; background:#fffa; clip-path:polygon(0 47%,100% 50%,0 53%,0 47%); transform:translateX(53em) }
+  #pad .stick b.lit:after { background:#dfff64; scale:1.08 }
+  #pad .route { position:absolute; left:calc(var(--sl) + var(--left) + 6em); bottom:calc(var(--edge) + 157em); display:flex; gap:6em }
+  #pad button { pointer-events:auto; -webkit-appearance:none; appearance:none; touch-action:none; color:white; font-size:inherit; text-align:center }
+  #pad .route button { width:65em; height:41em; border-radius:24em; background:#07162691; border:1px solid #fff8 }
+  #pad .route button span { font-size:13em; font-weight:700 }
+  #pad .route [aria-pressed=true] { background:#dfff75; color:#071720 }
+  #pad .strokes { position:absolute; bottom:var(--edge); right:calc(var(--sr) + var(--right) + 5em); width:218em; height:216em }
+  #pad .stroke { position:absolute; display:flex; align-items:center; justify-content:center; flex-direction:column; border-radius:50%; width:77em; height:77em; background:linear-gradient(#173244ba,#061622e0); border:2px solid var(--tint); box-shadow:0 2px 9px #08131a50,inset 0 0 0 4em #ffffff13; text-shadow:0 1px 3px #0009 }
+  #pad .flat { right:0; top:88em }
+  #pad .topspin { left:63em; top:50em }
+  #pad .slice { left:62em; bottom:0 }
+  #pad .stroke.dropshot,#pad .stroke.lob { width:59em; height:59em }
+  #pad .dropshot { left:0; top:100em }
+  #pad .lob { right:5em; top:8em }
+  #pad .stroke span { font-size:14em; font-weight:750; line-height:1.25 }
+  #pad :is(.dropshot,.lob) span { font-size:12em }
+  #pad .flight { width:31em; height:21em; fill:none; stroke:var(--tint); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round }
+  #pad .pressed { background:#0a2031fc; box-shadow:0 0 12em var(--tint),inset 0 0 22em #ffffff4a }
+  #pad .power-ring { position:absolute; inset:-11%; width:122%; height:122%; transform:rotate(-90deg); fill:none; stroke-width:5; stroke-dasharray:100; stroke-dashoffset:100; pointer-events:none }
+  #pad .serve-tip { position:absolute; left:50%; transform:translateX(-50%); top:10px; font-size:12px; border-radius:22px; background:#051728cf; padding:8px 13px; white-space:nowrap }
+  .phone.arrange #menu:not([hidden]) ~ #pad:not([hidden]) { display:block; pointer-events:none; z-index:11 }
+  .phone.arrange #pad * { pointer-events:none }
+  .phone.arrange #pad .serve-tip { display:none }
+  .phone.arrange #menu { background:#04102082 }
+  .phone.arrange #page { align-items:center; padding:10px }
+  .touch-panel { padding:9px 13px; border-radius:17px; background:#091928f5; width:min(37vw,348px); font-size:13px; box-sizing:border-box; z-index:12 }
+  .touch-panel label { display:grid; align-items:center; grid-template-columns:33% 1fr 16%; min-height:clamp(30px,8.5dvh,40px); gap:3px }
+  .touch-panel input { accent-color:#dfff70; min-width:0; width:95%; height:27px }
+  .touch-panel output { text-align:right; font-variant-numeric:tabular-nums }
+  .touch-panel p { margin:5px 0; font-size:12px; line-height:1.4; color:#b9cdda }
+  .touch-header { display:flex; align-items:center; gap:7px; margin-bottom:5px }
+  .touch-header button { padding:10px 3px; color:#dfff70 }
+  .turn { display:none }
+  .phone .touch-header { position:sticky; top:0; background:#091928; border-radius:8px; z-index:1 }
+  @media (max-height:340px) {
+    .phone .touch-panel { width:min(39vw,320px); padding:7px 9px; font-size:12px }
+    .touch-header button { font-size:12px; padding:8px 2px }
+    .phone .touch-panel p { font-size:11px }
+    .phone .bar { margin:3px 0 }
+  }
+  @media (orientation:portrait) {
+    .phone .turn { position:fixed; inset:0; z-index:20; background:#081725ed; display:grid; place-content:center; justify-items:center; gap:14px; font-size:19px }
+    .phone .turn span { font-size:54px; color:#dbff78 }
+  }
+</style>
+
 <canvas id="canvas" tabindex="0"></canvas>
 <div id="call"></div>
 <div id="notice"></div>
@@ -89,7 +179,7 @@
 const SITE = { sums: {}, movements: {} };
 const at_site = file => file + "?v=" + (SITE.sums[file] || 0);
 document.documentElement.style.setProperty("--faces", `url(${at_site("data/faces.jpg")})`);
-for (const file of ["settings.js", "sound.js", "pictures.js", "files.js", "wires.js", "link.js", "notes.js", "menu.js", "lab.js", "keys.js", "match.js"]) {
+for (const file of ["settings.js", "sound.js", "pictures.js", "files.js", "wires.js", "link.js", "notes.js", "menu.js", "lab.js", "keys.js", "touch.js", "match.js"]) {
   const script = document.createElement("script");
   script.src = at_site(file); script.async = false;
   document.head.append(script);
