@@ -1,0 +1,290 @@
+# The sounds of one court: a name, how loud, once or loop, and the clips one of which is played.
+bounce-low-1               0.22 once ball-bounce-hard-054-hardsmallangleverysmallspeed-0.flac ball-bounce-hard-055-hardsmallangleverysmallspeed-0.flac ball-bounce-hard-056-hardsmallangleverysmallspeed-0.flac ball-bounce-hard-057-hardsmallangleverysmallspeed-0.flac ball-bounce-hard-058-hardsmallangleverysmallspeed-0.flac
+bounce-low-2               0.22 once ball-bounce-hard-049-hardsmallanglesmallspeed-01.flac ball-bounce-hard-050-hardsmallanglesmallspeed-02.flac ball-bounce-hard-051-hardsmallanglesmallspeed-03.flac ball-bounce-hard-052-hardsmallanglesmallspeed-04.flac ball-bounce-hard-053-hardsmallanglesmallspeed-05.flac
+bounce-low-3               0.22 once ball-bounce-hard-044-hardsmallanglemediumspeed-01.flac ball-bounce-hard-045-hardsmallanglemediumspeed-02.flac ball-bounce-hard-046-hardsmallanglemediumspeed-03.flac ball-bounce-hard-047-hardsmallanglemediumspeed-04.flac ball-bounce-hard-048-hardsmallanglemediumspeed-05.flac
+bounce-low-4               0.22 once ball-bounce-hard-039-hardsmallanglefastspeed-01.flac ball-bounce-hard-040-hardsmallanglefastspeed-02.flac ball-bounce-hard-041-hardsmallanglefastspeed-03.flac ball-bounce-hard-042-hardsmallanglefastspeed-04.flac ball-bounce-hard-043-hardsmallanglefastspeed-05.flac
+bounce-middle-1            0.22 once ball-bounce-hard-034-hardmediumangleveryslowspeed-0.flac ball-bounce-hard-035-hardmediumangleveryslowspeed-0.flac ball-bounce-hard-036-hardmediumangleveryslowspeed-0.flac ball-bounce-hard-037-hardmediumangleveryslowspeed-0.flac ball-bounce-hard-038-hardmediumangleveryslowspeed-0.flac
+bounce-middle-2            0.22 once ball-bounce-hard-029-hardmediumangleslowspeed-01.flac ball-bounce-hard-030-hardmediumangleslowspeed-02.flac ball-bounce-hard-031-hardmediumangleslowspeed-03.flac ball-bounce-hard-032-hardmediumangleslowspeed-04.flac ball-bounce-hard-033-hardmediumangleslowspeed-05.flac
+bounce-middle-3            0.22 once ball-bounce-hard-024-hardmediumanglemediumspeed-01-.flac ball-bounce-hard-025-hardmediumanglemediumspeed-02-.flac ball-bounce-hard-026-hardmediumanglemediumspeed-03-.flac ball-bounce-hard-027-hardmediumanglemediumspeed-04-.flac ball-bounce-hard-028-hardmediumanglemediumspeed-05-.flac
+bounce-middle-4            0.22 once ball-bounce-hard-019-hardmediumanglefastspeed-01.flac ball-bounce-hard-020-hardmediumanglefastspeed-02.flac ball-bounce-hard-021-hardmediumanglefastspeed-03.flac ball-bounce-hard-022-hardmediumanglefastspeed-04.flac ball-bounce-hard-023-hardmediumanglefastspeed-05.flac
+bounce-high-1              0.22 once ball-bounce-hard-014-hardlargeangleveryslowspeed-01.flac ball-bounce-hard-015-hardlargeangleveryslowspeed-02.flac ball-bounce-hard-016-hardlargeangleveryslowspeed-03.flac ball-bounce-hard-017-hardlargeangleveryslowspeed-04.flac ball-bounce-hard-018-hardlargeangleveryslowspeed-05.flac
+bounce-high-2              0.22 once ball-bounce-hard-009-hardlargeangleslowspeed-01.flac ball-bounce-hard-010-hardlargeangleslowspeed-02.flac ball-bounce-hard-011-hardlargeangleslowspeed-03.flac ball-bounce-hard-012-hardlargeangleslowspeed-04.flac ball-bounce-hard-013-hardlargeangleslowspeed-05.flac
+bounce-high-3              0.22 once ball-bounce-hard-004-hardlargeanglemediumspeed-01.flac ball-bounce-hard-005-hardlargeanglemediumspeed-02.flac ball-bounce-hard-006-hardlargeanglemediumspeed-03.flac ball-bounce-hard-007-hardlargeanglemediumspeed-04.flac ball-bounce-hard-008-hardlargeanglemediumspeed-05.flac
+bounce-high-4              0.22 once ball-bounce-hard-000-hardlargeanglefastspeed-01.flac ball-bounce-hard-001-hardlargeanglefastspeed-02.flac ball-bounce-hard-002-hardlargeanglefastspeed-03.flac ball-bounce-hard-003-hardlargeanglefastspeed-04.flac
+step                       1.00 once foot-hard-023-slam-1.flac foot-hard-025-slam-2.flac foot-hard-026-slam-3.flac foot-hard-027-slam-4.flac foot-hard-028-slam-5.flac foot-hard-029-slam-6.flac foot-hard-030-slam-7.flac foot-hard-031-slam-8.flac foot-hard-032-slam-9.flac
+squeak                     0.71 once foot-hard-041-squeak-01.flac foot-hard-042-squeak-02.flac foot-hard-043-squeak-03.flac foot-hard-044-squeak-04.flac foot-hard-045-squeak-05.flac foot-hard-046-squeak-06.flac foot-hard-047-squeak-07.flac foot-hard-048-squeak-08.flac foot-hard-049-squeak-09.flac foot-hard-050-squeak-10.flac foot-hard-051-squeak-11.flac foot-hard-052-squeak-12.flac foot-hard-053-squeak-13.flac
+scratch                    0.28 once foot-hard-005-scratch-01.flac foot-hard-006-scratch-02.flac foot-hard-007-scratch-03.flac foot-hard-008-scratch-04.flac foot-hard-009-scratch-05.flac foot-hard-010-scratch-06.flac foot-hard-011-scratch-07.flac foot-hard-012-scratch-08.flac foot-hard-013-scratch-09.flac
+slide                      1.00 once foot-hard-033-slide-01.flac foot-hard-034-slide-02.flac foot-hard-035-slide-03.flac foot-hard-036-slide-04.flac foot-hard-037-slide-05.flac foot-hard-038-slide-06.flac foot-hard-039-slide-07.flac foot-hard-040-slide-08.flac
+stomp                      1.00 once foot-hard-023-slam-1.flac foot-hard-024-slam-10.flac foot-hard-025-slam-2.flac foot-hard-026-slam-3.flac foot-hard-027-slam-4.flac foot-hard-028-slam-5.flac foot-hard-029-slam-6.flac foot-hard-030-slam-7.flac foot-hard-031-slam-8.flac foot-hard-032-slam-9.flac
+hard-stomp                 1.00 once foot-hard-014-slamhard-1.flac foot-hard-015-slamhard-2.flac foot-hard-016-slamhard-3.flac foot-hard-017-slamhard-4.flac foot-hard-018-slamhard-5.flac foot-hard-019-slamhard-6.flac foot-hard-020-slamhard-7.flac foot-hard-021-slamhard-8.flac foot-hard-022-slamhard-9.flac
+dive                       0.32 once foot-hard-000-dive-hard-01.flac foot-hard-001-dive-hard-02.flac foot-hard-002-dive-hard-03.flac
+racket-thrown              0.45 once foot-hard-059-racketverystrong-1.flac foot-hard-060-racketverystrong-2.flac foot-hard-061-racketverystrong-3.flac foot-hard-062-racketverystrong-4.flac
+judge-out                  0.71 once judge-woman-english-003-linejudgewoman-01.mp3 judge-woman-english-004-linejudgewoman-03.mp3 judge-woman-english-005-linejudgewoman-04.mp3 judge-woman-english-006-linejudgewoman-05.mp3 judge-woman-english-007-linejudgewoman-06.mp3 judge-woman-english-008-linejudgewoman-07.mp3 judge-woman-english-009-linejudgewoman-09.mp3 judge-woman-english-002-linejudgewomanhi-02.mp3
+judge-fault                0.71 once judge-woman-english-001-linejudgewoman-02.mp3 judge-woman-english-000-linejudgewomanhi-01.mp3
+games-1-all                1.00 once umpire-man-english-010-umpire01-ts4-1-game-all-normal.mp3
+games-2-all                1.00 once umpire-man-english-050-umpire01-ts4-2-games-all-norma.mp3
+games-3-all                1.00 once umpire-man-english-087-umpire01-ts4-3-games-all-norma.mp3
+games-4-all                1.00 once umpire-man-english-101-umpire01-ts4-4-games-all-norma.mp3
+games-5-all                1.00 once umpire-man-english-111-umpire01-ts4-5-games-all-norma.mp3
+games-6-all                1.00 once umpire-man-english-116-umpire01-ts4-6-games-all-norma.mp3
+games-game                 1.00 once umpire-man-english-144-umpire01-ts4-game-normal-open-.mp3
+games-lead-1-0             1.00 once umpire-man-english-151-umpire01-ts4-leads-1-game-to-l.mp3
+games-lead-2-0             1.00 once umpire-man-english-153-umpire01-ts4-leads-2-games-to-.mp3
+games-lead-2-1             1.00 once umpire-man-english-152-umpire01-ts4-leads-2-games-to-.mp3
+games-lead-3-0             1.00 once umpire-man-english-156-umpire01-ts4-leads-3-games-to-.mp3
+games-lead-3-1             1.00 once umpire-man-english-154-umpire01-ts4-leads-3-games-to-.mp3
+games-lead-3-2             1.00 once umpire-man-english-155-umpire01-ts4-leads-3-games-to-.mp3
+games-lead-4-0             1.00 once umpire-man-english-160-umpire01-ts4-leads-4-game-to-l.mp3
+games-lead-4-1             1.00 once umpire-man-english-157-umpire01-ts4-leads-4-game-to-1.mp3
+games-lead-4-2             1.00 once umpire-man-english-158-umpire01-ts4-leads-4-game-to-2.mp3
+games-lead-4-3             1.00 once umpire-man-english-159-umpire01-ts4-leads-4-game-to-3.mp3
+games-lead-5-0             1.00 once umpire-man-english-165-umpire01-ts4-leads-5-games-to-.mp3
+games-lead-5-1             1.00 once umpire-man-english-161-umpire01-ts4-leads-5-games-to-.mp3
+games-lead-5-2             1.00 once umpire-man-english-162-umpire01-ts4-leads-5-games-to-.mp3
+games-lead-5-3             1.00 once umpire-man-english-163-umpire01-ts4-leads-5-games-to-.mp3
+games-lead-5-4             1.00 once umpire-man-english-164-umpire01-ts4-leads-5-games-to-.mp3
+games-lead-6-5             1.00 once umpire-man-english-166-umpire01-ts4-leads-6-games-to-.mp3
+games-leads-1-0            1.00 once umpire-man-english-151-umpire01-ts4-leads-1-game-to-l.mp3
+games-leads-2-0            1.00 once umpire-man-english-153-umpire01-ts4-leads-2-games-to-.mp3
+games-leads-2-1            1.00 once umpire-man-english-152-umpire01-ts4-leads-2-games-to-.mp3
+games-leads-3-0            1.00 once umpire-man-english-156-umpire01-ts4-leads-3-games-to-.mp3
+games-leads-3-1            1.00 once umpire-man-english-154-umpire01-ts4-leads-3-games-to-.mp3
+games-leads-3-2            1.00 once umpire-man-english-155-umpire01-ts4-leads-3-games-to-.mp3
+games-leads-4-0            1.00 once umpire-man-english-160-umpire01-ts4-leads-4-game-to-l.mp3
+games-leads-4-1            1.00 once umpire-man-english-157-umpire01-ts4-leads-4-game-to-1.mp3
+games-leads-4-2            1.00 once umpire-man-english-158-umpire01-ts4-leads-4-game-to-2.mp3
+games-leads-4-3            1.00 once umpire-man-english-159-umpire01-ts4-leads-4-game-to-3.mp3
+games-leads-5-0            1.00 once umpire-man-english-165-umpire01-ts4-leads-5-games-to-.mp3
+games-leads-5-1            1.00 once umpire-man-english-161-umpire01-ts4-leads-5-games-to-.mp3
+games-leads-5-2            1.00 once umpire-man-english-162-umpire01-ts4-leads-5-games-to-.mp3
+games-leads-5-3            1.00 once umpire-man-english-163-umpire01-ts4-leads-5-games-to-.mp3
+games-leads-5-4            1.00 once umpire-man-english-164-umpire01-ts4-leads-5-games-to-.mp3
+games-leads-6-5            1.00 once umpire-man-english-166-umpire01-ts4-leads-6-games-to-.mp3
+games-super-tie-break      1.00 once umpire-man-english-006-umpire01-ts4-tie-break-normal-.mp3
+games-tie-break            1.00 once umpire-man-english-006-umpire01-ts4-tie-break-normal-.mp3
+name-agassi-begin          1.00 once playername-man-english-001-umpire01-ts4-agassi-normal-ope.mp3
+name-agassi-end            1.00 once playername-man-english-000-umpire01-ts4-agassi-normal-clo.mp3
+name-becker-begin          1.00 once playername-man-english-003-umpire01-ts4-becker-normal-ope.mp3
+name-becker-end            1.00 once playername-man-english-002-umpire01-ts4-becker-normal-clo.mp3
+name-blake-begin           1.00 once playername-man-english-005-umpire01-ts4-blake-normal-open.mp3
+name-blake-end             1.00 once playername-man-english-004-umpire01-ts4-blake-normal-clos.mp3
+name-borg-begin            1.00 once playername-man-english-007-umpire01-ts4-borg--normal-open.mp3
+name-borg-end              1.00 once playername-man-english-006-umpire01-ts4-borg--normal-clos.mp3
+name-bouchard-begin        1.00 once playername-man-english-009-umpire01-ts4-bouchard-normal-o.mp3
+name-bouchard-end          1.00 once playername-man-english-008-umpire01-ts4-bouchard-normal-c.mp3
+name-chang-begin           1.00 once playername-man-english-011-umpire01-ts4-chang-normal-open.mp3
+name-chang-end             1.00 once playername-man-english-010-umpire01-ts4-chang-normal-clos.mp3
+name-courier-begin         1.00 once playername-man-english-013-umpire01-ts4-courier-normal-op.mp3
+name-courier-end           1.00 once playername-man-english-012-umpire01-ts4-courier-normal-cl.mp3
+name-davydenko-begin       1.00 once playername-man-english-015-umpire01-ts4-davydenko-normal-.mp3
+name-davydenko-end         1.00 once playername-man-english-014-umpire01-ts4-davydenko-normal-.mp3
+name-djokovic-begin        1.00 once playername-man-english-017-umpire01-ts4-djokovic-normal-o.mp3
+name-djokovic-end          1.00 once playername-man-english-016-umpire01-ts4-djokovic-normal-c.mp3
+name-federer-begin         1.00 once playername-man-english-019-umpire01-ts4-federer-normal-op.mp3
+name-federer-end           1.00 once playername-man-english-018-umpire01-ts4-federer-normal-cl.mp3
+name-ivanovic-begin        1.00 once playername-man-english-021-umpire01-ts4-ivanovic-normal-o.mp3
+name-ivanovic-end          1.00 once playername-man-english-020-umpire01-ts4-ivanovic-normal-c.mp3
+name-jankovic-begin        1.00 once playername-man-english-023-umpire01-ts4-jankovic-normal-o.mp3
+name-jankovic-end          1.00 once playername-man-english-022-umpire01-ts4-jankovic-normal-c.mp3
+name-lendl-begin           1.00 once playername-man-english-025-umpire01-ts4-lendl-normal-open.mp3
+name-lendl-end             1.00 once playername-man-english-024-umpire01-ts4-lendl-normal-clos.mp3
+name-murray-begin          1.00 once playername-man-english-027-umpire01-ts4-murray--normal-op.mp3
+name-murray-end            1.00 once playername-man-english-026-umpire01-ts4-murray--normal-cl.mp3
+name-nadal-begin           1.00 once playername-man-english-029-umpire01-ts4-nadal-normal-open.mp3
+name-nadal-end             1.00 once playername-man-english-028-umpire01-ts4-nadal-normal-clos.mp3
+name-playercreated1-begin  1.00 once playername-man-english-051-umpire01-ts4-player-1-normal-o.mp3
+name-playercreated1-end    1.00 once playername-man-english-050-umpire01-ts4-player-1-normal-c.mp3
+name-playercreated2-begin  1.00 once playername-man-english-053-umpire01-ts4-player-2-normal-o.mp3
+name-playercreated2-end    1.00 once playername-man-english-052-umpire01-ts4-player-2-normal-c.mp3
+name-playercreated3-begin  1.00 once playername-man-english-055-umpire01-ts4-player-3-normal-o.mp3
+name-playercreated3-end    1.00 once playername-man-english-054-umpire01-ts4-player-3-normal-c.mp3
+name-playercreated4-begin  1.00 once playername-man-english-057-umpire01-ts4-player-4-normal-o.mp3
+name-playercreated4-end    1.00 once playername-man-english-056-umpire01-ts4-player-4-normal-c.mp3
+name-playerfour-begin      1.00 once playername-man-english-057-umpire01-ts4-player-4-normal-o.mp3
+name-playerfour-end        1.00 once playername-man-english-056-umpire01-ts4-player-4-normal-c.mp3
+name-playerone-begin       1.00 once playername-man-english-051-umpire01-ts4-player-1-normal-o.mp3
+name-playerone-end         1.00 once playername-man-english-050-umpire01-ts4-player-1-normal-c.mp3
+name-playerthree-begin     1.00 once playername-man-english-055-umpire01-ts4-player-3-normal-o.mp3
+name-playerthree-end       1.00 once playername-man-english-054-umpire01-ts4-player-3-normal-c.mp3
+name-playertwo-begin       1.00 once playername-man-english-053-umpire01-ts4-player-2-normal-o.mp3
+name-playertwo-end         1.00 once playername-man-english-052-umpire01-ts4-player-2-normal-c.mp3
+name-rafter-begin          1.00 once playername-man-english-031-umpire01-ts4-rafter-normal-ope.mp3
+name-rafter-end            1.00 once playername-man-english-030-umpire01-ts4-rafter-normal-clo.mp3
+name-roddick-begin         1.00 once playername-man-english-033-umpire01-ts4-roddick-normal-op.mp3
+name-roddick-end           1.00 once playername-man-english-032-umpire01-ts4-roddick-normal-cl.mp3
+name-safina-begin          1.00 once playername-man-english-035-umpire01-ts4-safina-normal-ope.mp3
+name-safina-end            1.00 once playername-man-english-034-umpire01-ts4-safina-normal-clo.mp3
+name-sampras-begin         1.00 once playername-man-english-037-umpire01-ts4-sampras-normal-op.mp3
+name-sampras-end           1.00 once playername-man-english-036-umpire01-ts4-sampras-normal-cl.mp3
+name-simon-begin           1.00 once playername-man-english-039-umpire01-ts4-simon-normal-open.mp3
+name-simon-end             1.00 once playername-man-english-038-umpire01-ts4-simon-normal-clos.mp3
+name-tomic-begin           1.00 once playername-man-english-041-umpire01-ts4-tomic-normal-open.mp3
+name-tomic-end             1.00 once playername-man-english-040-umpire01-ts4-tomic-normal-clos.mp3
+name-wawrinka-begin        1.00 once playername-man-english-043-umpire01-ts4-wawrinka-normal-o.mp3
+name-wawrinka-end          1.00 once playername-man-english-042-umpire01-ts4-wawrinka-normal-c.mp3
+name-williams-begin        1.00 once playername-man-english-045-umpire01-ts4-williams-normal-o.mp3
+name-williams-end          1.00 once playername-man-english-044-umpire01-ts4-williams-normal-c.mp3
+name-wozniacki-begin       1.00 once playername-man-english-047-umpire01-ts4-wozniacki-normal-.mp3
+name-wozniacki-end         1.00 once playername-man-english-046-umpire01-ts4-wozniacki-normal-.mp3
+name-zvonareva-begin       1.00 once playername-man-english-049-umpire01-ts4-zvonareva-normal-.mp3
+name-zvonareva-end         1.00 once playername-man-english-048-umpire01-ts4-zvonareva-normal-.mp3
+points-0-15                1.00 once umpire-man-english-148-umpire01-ts4-love-15-normal.mp3
+points-0-30                1.00 once umpire-man-english-149-umpire01-ts4-love-30-normal.mp3
+points-0-40                1.00 once umpire-man-english-150-umpire01-ts4-love-40-normal.mp3
+points-15-0                1.00 once umpire-man-english-030-umpire01-ts4-15-love-normal.mp3
+points-15-15               1.00 once umpire-man-english-031-umpire01-ts4-15all-normal-open.mp3
+points-15-30               1.00 once umpire-man-english-028-umpire01-ts4-15-30-normal.mp3
+points-15-40               1.00 once umpire-man-english-029-umpire01-ts4-15-40-normal.mp3
+points-30-0                1.00 once umpire-man-english-094-umpire01-ts4-30-love-normal.mp3
+points-30-15               1.00 once umpire-man-english-092-umpire01-ts4-30-15-normal.mp3
+points-30-30               1.00 once umpire-man-english-095-umpire01-ts4-30-all-normal.mp3
+points-30-40               1.00 once umpire-man-english-093-umpire01-ts4-30-40-normal.mp3
+points-40-0                1.00 once umpire-man-english-107-umpire01-ts4-40-love-normal.mp3
+points-40-15               1.00 once umpire-man-english-105-umpire01-ts4-40-15-normal.mp3
+points-40-30               1.00 once umpire-man-english-106-umpire01-ts4-40-30-normal.mp3
+points-40-40               1.00 once umpire-man-english-138-umpire01-ts4-deuce-normal.mp3
+points-advantage           1.00 once umpire-man-english-137-umpire01-ts4-advantage-normal-.mp3
+points-deuce               1.00 once umpire-man-english-138-umpire01-ts4-deuce-normal.mp3
+points-let-first           1.00 once umpire-man-english-000-umpire01-ts4-letfirstserve.mp3
+points-let-second          1.00 once umpire-man-english-001-umpire01-ts4-letsecondserve.mp3
+sets-0-3                   1.00 once umpire-man-english-008-umpire01-ts4-0-3-normal.mp3
+sets-0-6                   1.00 once umpire-man-english-009-umpire01-ts4-0-6-normal.mp3
+sets-1-3                   1.00 once umpire-man-english-011-umpire01-ts4-1-3-normal.mp3
+sets-1-6                   1.00 once umpire-man-english-012-umpire01-ts4-1-6-normal.mp3
+sets-1-all                 1.00 once umpire-man-english-047-umpire01-ts4-1setall.mp3
+sets-2-4                   1.00 once umpire-man-english-051-umpire01-ts4-2-4-normal.mp3
+sets-2-6                   1.00 once umpire-man-english-052-umpire01-ts4-2-6-normal.mp3
+sets-2-all                 1.00 once umpire-man-english-084-umpire01-ts4-2setall.mp3
+sets-3-0                   1.00 once umpire-man-english-088-umpire01-ts4-3-0-normal.mp3
+sets-3-1                   1.00 once umpire-man-english-089-umpire01-ts4-3-1-normal.mp3
+sets-3-4                   1.00 once umpire-man-english-090-umpire01-ts4-3-4-normal.mp3
+sets-3-6                   1.00 once umpire-man-english-091-umpire01-ts4-3-6-normal.mp3
+sets-4-2                   1.00 once umpire-man-english-102-umpire01-ts4-4-2-normal.mp3
+sets-4-3                   1.00 once umpire-man-english-103-umpire01-ts4-4-3-normal.mp3
+sets-4-6                   1.00 once umpire-man-english-104-umpire01-ts4-4-6-normal.mp3
+sets-5-7                   1.00 once umpire-man-english-112-umpire01-ts4-5-7-normal.mp3
+sets-6-0                   1.00 once umpire-man-english-117-umpire01-ts4-6-0-normal.mp3
+sets-6-1                   1.00 once umpire-man-english-118-umpire01-ts4-6-1-normal.mp3
+sets-6-2                   1.00 once umpire-man-english-119-umpire01-ts4-6-2-normal.mp3
+sets-6-3                   1.00 once umpire-man-english-120-umpire01-ts4-6-3-normal.mp3
+sets-6-4                   1.00 once umpire-man-english-121-umpire01-ts4-6-4-normal.mp3
+sets-6-7                   1.00 once umpire-man-english-122-umpire01-ts4-6-7-normal.mp3
+sets-7-5                   1.00 once umpire-man-english-126-umpire01-ts4-7-5-normal.mp3
+sets-7-6                   1.00 once umpire-man-english-127-umpire01-ts4-7-6-normal.mp3
+sets-won-1                 1.00 once umpire-man-english-139-umpire01-ts4-game-and-first-se.mp3
+sets-won-2                 1.00 once umpire-man-english-141-umpire01-ts4-game-and-second-s.mp3
+sets-won-3                 1.00 once umpire-man-english-142-umpire01-ts4-game-and-third-se.mp3
+sets-won-4                 1.00 once umpire-man-english-140-umpire01-ts4-game-and-fourth-s.mp3
+sets-match                 1.00 once umpire-man-english-143-umpire01-ts4-game-set-and-matc.mp3
+sets-lead-1-0              1.00 once umpire-man-english-145-umpire01-ts4-lead1setto0.mp3
+sets-lead-2-0              1.00 once umpire-man-english-146-umpire01-ts4-lead2setto0.mp3
+sets-lead-2-1              1.00 once umpire-man-english-147-umpire01-ts4-lead2setto1.mp3
+sets-leads-1-0             1.00 once umpire-man-english-145-umpire01-ts4-lead1setto0.mp3
+sets-leads-2-0             1.00 once umpire-man-english-146-umpire01-ts4-lead2setto0.mp3
+sets-leads-2-1             1.00 once umpire-man-english-147-umpire01-ts4-lead2setto1.mp3
+tie-10-all                 1.00 once umpire-man-english-013-umpire01-ts4-10all-normal-open.mp3
+tie-11-all                 1.00 once umpire-man-english-016-umpire01-ts4-11all-normal-open.mp3
+tie-12-all                 1.00 once umpire-man-english-019-umpire01-ts4-12all-normal-open.mp3
+tie-13-all                 1.00 once umpire-man-english-022-umpire01-ts4-13all-normal-open.mp3
+tie-14-all                 1.00 once umpire-man-english-025-umpire01-ts4-14all-normal-open.mp3
+tie-15-all                 1.00 once umpire-man-english-031-umpire01-ts4-15all-normal-open.mp3
+tie-16-all                 1.00 once umpire-man-english-034-umpire01-ts4-16all-normal-open.mp3
+tie-17-all                 1.00 once umpire-man-english-037-umpire01-ts4-17all-normal-open.mp3
+tie-18-all                 1.00 once umpire-man-english-040-umpire01-ts4-18all-normal-open.mp3
+tie-19-all                 1.00 once umpire-man-english-043-umpire01-ts4-19all-normal-open.mp3
+tie-1-all                  1.00 once umpire-man-english-046-umpire01-ts4-1all-normal-open-.mp3
+tie-20-all                 1.00 once umpire-man-english-053-umpire01-ts4-20all-normal-open.mp3
+tie-2-all                  1.00 once umpire-man-english-083-umpire01-ts4-2all-normal-open-.mp3
+tie-3-all                  1.00 once umpire-man-english-098-umpire01-ts4-3all-normal-open-.mp3
+tie-4-all                  1.00 once umpire-man-english-108-umpire01-ts4-4all-normal-open-.mp3
+tie-5-all                  1.00 once umpire-man-english-113-umpire01-ts4-5all-normal-open-.mp3
+tie-6-all                  1.00 once umpire-man-english-123-umpire01-ts4-6all-normal-open-.mp3
+tie-7-all                  1.00 once umpire-man-english-128-umpire01-ts4-7all-normal-open-.mp3
+tie-8-all                  1.00 once umpire-man-english-131-umpire01-ts4-8all-normal-open-.mp3
+tie-9-all                  1.00 once umpire-man-english-134-umpire01-ts4-9all-normal-open-.mp3
+tie-begin-0                1.00 once umpire-man-english-168-umpire01-ts4-zero-normal-open-.mp3
+tie-begin-1                1.00 once umpire-man-english-049-umpire01-ts4-1-normal-open.mp3
+tie-begin-10               1.00 once umpire-man-english-015-umpire01-ts4-10-normal-open.mp3
+tie-begin-11               1.00 once umpire-man-english-018-umpire01-ts4-11-normal-open.mp3
+tie-begin-12               1.00 once umpire-man-english-021-umpire01-ts4-12-normal-open.mp3
+tie-begin-13               1.00 once umpire-man-english-024-umpire01-ts4-13-normal-open.mp3
+tie-begin-14               1.00 once umpire-man-english-027-umpire01-ts4-14-normal-open.mp3
+tie-begin-15               1.00 once umpire-man-english-033-umpire01-ts4-15-normal-open.mp3
+tie-begin-16               1.00 once umpire-man-english-036-umpire01-ts4-16-normal-open.mp3
+tie-begin-17               1.00 once umpire-man-english-039-umpire01-ts4-17-normal-open.mp3
+tie-begin-18               1.00 once umpire-man-english-042-umpire01-ts4-18-normal-open.mp3
+tie-begin-19               1.00 once umpire-man-english-045-umpire01-ts4-19-normal-open.mp3
+tie-begin-2                1.00 once umpire-man-english-086-umpire01-ts4-2-normal-open.mp3
+tie-begin-20               1.00 once umpire-man-english-055-umpire01-ts4-20-normal-open.mp3
+tie-begin-3                1.00 once umpire-man-english-100-umpire01-ts4-3-normal-open.mp3
+tie-begin-4                1.00 once umpire-man-english-110-umpire01-ts4-4-normal-open.mp3
+tie-begin-5                1.00 once umpire-man-english-115-umpire01-ts4-5-normal-open.mp3
+tie-begin-6                1.00 once umpire-man-english-125-umpire01-ts4-6-normal-open.mp3
+tie-begin-7                1.00 once umpire-man-english-130-umpire01-ts4-7-normal-open.mp3
+tie-begin-8                1.00 once umpire-man-english-133-umpire01-ts4-8-normal-open.mp3
+tie-begin-9                1.00 once umpire-man-english-136-umpire01-ts4-9-normal-open.mp3
+tie-end-0                  1.00 once umpire-man-english-167-umpire01-ts4-zero-normal-close.mp3
+tie-end-1                  1.00 once umpire-man-english-048-umpire01-ts4-1-normal-close.mp3
+tie-end-10                 1.00 once umpire-man-english-014-umpire01-ts4-10-normal-close.mp3
+tie-end-11                 1.00 once umpire-man-english-017-umpire01-ts4-11-normal-close.mp3
+tie-end-12                 1.00 once umpire-man-english-020-umpire01-ts4-12-normal-close.mp3
+tie-end-13                 1.00 once umpire-man-english-023-umpire01-ts4-13-normal-close.mp3
+tie-end-14                 1.00 once umpire-man-english-026-umpire01-ts4-14-normal-close.mp3
+tie-end-15                 1.00 once umpire-man-english-032-umpire01-ts4-15-normal-close.mp3
+tie-end-16                 1.00 once umpire-man-english-035-umpire01-ts4-16-normal-close.mp3
+tie-end-17                 1.00 once umpire-man-english-038-umpire01-ts4-17-normal-close.mp3
+tie-end-18                 1.00 once umpire-man-english-041-umpire01-ts4-18-normal-close.mp3
+tie-end-19                 1.00 once umpire-man-english-044-umpire01-ts4-19-normal-close.mp3
+tie-end-2                  1.00 once umpire-man-english-085-umpire01-ts4-2-normal-close.mp3
+tie-end-20                 1.00 once umpire-man-english-054-umpire01-ts4-20-normal-close.mp3
+tie-end-3                  1.00 once umpire-man-english-099-umpire01-ts4-3-normal-close.mp3
+tie-end-4                  1.00 once umpire-man-english-109-umpire01-ts4-4-normal-close.mp3
+tie-end-5                  1.00 once umpire-man-english-114-umpire01-ts4-5-normal-close.mp3
+tie-end-6                  1.00 once umpire-man-english-124-umpire01-ts4-6-normal-close.mp3
+tie-end-7                  1.00 once umpire-man-english-129-umpire01-ts4-7-normal-close.mp3
+tie-end-8                  1.00 once umpire-man-english-132-umpire01-ts4-8-normal-close.mp3
+tie-end-9                  1.00 once umpire-man-english-135-umpire01-ts4-9-normal-close.mp3
+umpire-time                1.00 once umpire-man-english-007-umpire01-ts4-time-normal1.mp3
+umpire-quiet               1.00 once umpire-man-english-002-umpire01-ts4-quiet-please-norm.mp3 umpire-man-english-004-umpire01-ts4-quiet-please-norm.mp3 umpire-man-english-005-umpire01-ts4-quiet-please-norm.mp3 umpire-man-english-003-umpire01-ts4-quiet-please-norm.mp3
+applause-1                 1.00 once crowd-huge-full-002-end-of-point-low.mp3
+applause-2                 1.00 once crowd-huge-full-001-end-of-point-average.mp3
+applause-3                 1.00 once crowd-huge-full-003-end-of-point-strong.mp3
+applause-4                 1.00 once crowd-huge-full-004-end-of-point-wild.mp3
+gasp-1                     1.00 once crowd-huge-full-075-surpricelow-01a.mp3 crowd-huge-full-076-surpricelow-01b.mp3 crowd-huge-full-077-surpricelow-01c.mp3 crowd-huge-full-078-surpricelow-01d.mp3
+sigh-1                     1.00 once crowd-huge-full-054-deceptionlow-01a.mp3 crowd-huge-full-055-deceptionlow-01b.mp3 crowd-huge-full-056-deceptionlow-01c.mp3 crowd-huge-full-057-deceptionlow-01d.mp3
+cheer-1                    1.00 once crowd-huge-full-045-cherring-1.mp3
+gasp-2                     1.00 once crowd-huge-full-074-surpriceaverage-01c.mp3 crowd-huge-full-080-surpricelow-01f.mp3 crowd-huge-full-081-surpricestrong-01a.mp3 crowd-huge-full-082-surpricestrong-01b.mp3 crowd-huge-full-083-surpricestrong-01c.mp3 crowd-huge-full-084-surpricestrong-01d.mp3
+sigh-2                     1.00 once crowd-huge-full-059-deceptionstrong-01a.mp3 crowd-huge-full-060-deceptionstrong-01b.mp3 crowd-huge-full-061-deceptionstrong-01c.mp3
+cheer-2                    1.00 once crowd-huge-full-047-cherring-3.mp3 crowd-huge-full-048-cherring-4.mp3 crowd-huge-full-049-cherring-5.mp3
+gasp-3                     1.00 once crowd-huge-full-081-surpricestrong-01a.mp3 crowd-huge-full-082-surpricestrong-01b.mp3 crowd-huge-full-083-surpricestrong-01c.mp3 crowd-huge-full-084-surpricestrong-01d.mp3 crowd-huge-full-074-surpriceaverage-01c.mp3 crowd-huge-full-080-surpricelow-01f.mp3
+sigh-3                     1.00 once crowd-huge-full-059-deceptionstrong-01a.mp3 crowd-huge-full-060-deceptionstrong-01b.mp3 crowd-huge-full-061-deceptionstrong-01c.mp3
+cheer-3                    1.00 once crowd-huge-full-049-cherring-5.mp3
+crowd-shouts               0.56 once crowd-huge-full-016-rndshortshout-02.mp3 crowd-huge-full-017-rndshortshout-03.mp3 crowd-huge-full-018-rndshortshout-04.mp3 crowd-huge-full-019-rndshortshout-05.mp3 crowd-huge-full-020-rndshortshout-06.mp3 crowd-huge-full-021-rndshortshout-08.mp3 crowd-huge-full-022-rndshortshout-09.mp3 crowd-huge-full-023-rndshortshout-10.mp3 crowd-huge-full-024-rndshortshout-11.mp3 crowd-huge-full-025-rndshortshout-12.mp3 crowd-huge-full-026-rndshortshout-13.mp3 crowd-huge-full-027-rndshortshout-14.mp3 crowd-huge-full-028-rndshortshout-15.mp3 crowd-huge-full-029-rndshortshout-16.mp3 crowd-huge-full-030-rndshortshout-17.mp3 crowd-huge-full-031-rndshortshout-18.mp3 crowd-huge-full-032-rndshortshout-19.mp3 crowd-huge-full-033-rndshortshout-20.mp3 crowd-huge-full-034-rndwhistle-01.mp3 crowd-huge-full-035-rndwhistle-02.mp3 crowd-huge-full-036-rndwhistle-03.mp3 crowd-huge-full-037-rndwhistle-04.mp3 crowd-huge-full-038-rndwhistle-05.mp3 crowd-huge-full-039-rndwhistle-06.mp3 crowd-huge-full-040-rndwhistle-07.mp3 crowd-huge-full-041-rndwhistle-08.mp3 crowd-huge-full-042-rndwhistle-09.mp3 crowd-huge-full-043-rndwhistle-10.mp3
+crowd-calls-agassi         1.00 once crowd-huge-full-085-aggasi-02--group-cheering.mp3 crowd-huge-full-086-female01-agassi-3.mp3 crowd-huge-full-087-female02-agassi-1.mp3 crowd-huge-full-088-female03-agassi-2.mp3 crowd-huge-full-089-female03-agassi-3.mp3 crowd-huge-full-090-male01-agassi-1.mp3 crowd-huge-full-091-male01-agassi-2.mp3 crowd-huge-full-092-male03-agassi-2.mp3 crowd-huge-full-093-male05-agassi-3.mp3
+crowd-calls-becker         1.00 once crowd-huge-full-094-female02-becker-2.mp3 crowd-huge-full-095-female03-becker-1.mp3 crowd-huge-full-096-female03-becker-2.mp3 crowd-huge-full-097-female03-becker-3.mp3 crowd-huge-full-098-male01-becker-2.mp3 crowd-huge-full-099-male01-becker-3.mp3 crowd-huge-full-100-male05-becker-1.mp3 crowd-huge-full-101-tp4-female-01-becker-2.mp3
+crowd-calls-blake          1.00 once crowd-huge-full-102-blake-13-alt--group-cheering.mp3 crowd-huge-full-103-female01-blake-2.mp3 crowd-huge-full-104-female02-blake-2.mp3 crowd-huge-full-105-female02-blake-3.mp3 crowd-huge-full-106-female03-blake-1.mp3 crowd-huge-full-107-female03-blake-2.mp3 crowd-huge-full-108-male01-blake-1.mp3 crowd-huge-full-109-male02-blake-1.mp3 crowd-huge-full-110-male03-blake-2.mp3 crowd-huge-full-111-male05-blake-1.mp3
+crowd-calls-borg           1.00 once crowd-huge-full-112-female02-borg-1.mp3 crowd-huge-full-113-female03-borg-1.mp3 crowd-huge-full-114-female03-borg-2.mp3 crowd-huge-full-115-female03-borg-3.mp3 crowd-huge-full-116-male01-borg-2.mp3 crowd-huge-full-117-tp4-female-01-borg-2.mp3 crowd-huge-full-119-tp4-male-03-borg-3.mp3 crowd-huge-full-118-tp4-group-cheering-borg.mp3
+crowd-calls-bouchard       1.00 once crowd-huge-full-120-tp4-female-01-bouchard-2.mp3 crowd-huge-full-121-tp4-female-02-bouchard-3.mp3 crowd-huge-full-122-tp4-male-fr-02-bouchard-3.mp3 crowd-huge-full-123-tp4-male-fr-03-bouchard-2.mp3 crowd-huge-full-124-tp4-male-fr-03-bouchard-3.mp3
+crowd-calls-chang          1.00 once crowd-huge-full-125-female01-chang-2.mp3 crowd-huge-full-126-female03-chang-1.mp3 crowd-huge-full-127-female03-chang-2.mp3 crowd-huge-full-128-male01-chang-2.mp3 crowd-huge-full-129-male01-chang-3.mp3 crowd-huge-full-130-tp4-male-01-chang-2.mp3 crowd-huge-full-131-tp4-male-01-chang-3.mp3
+crowd-calls-courier        1.00 once crowd-huge-full-132-courier-15--group-cheering.mp3 crowd-huge-full-133-female02-courier-2.mp3 crowd-huge-full-134-female03-courier-3.mp3 crowd-huge-full-135-male01-courier-1.mp3 crowd-huge-full-136-male01-courier-3.mp3 crowd-huge-full-137-male04-courier-3.mp3 crowd-huge-full-138-tp4-male-01-courier-3.mp3
+crowd-calls-davydenko      1.00 once crowd-huge-full-139-davydenko-17--group-cheering.mp3 crowd-huge-full-140-female01-davydenko-2.mp3 crowd-huge-full-141-female03-davydenko-3.mp3 crowd-huge-full-142-male01-davydenko-2.mp3 crowd-huge-full-143-male01-davydenko-3.mp3 crowd-huge-full-144-male03-davydenko-3.mp3 crowd-huge-full-145-male05-davydenko-1.mp3 crowd-huge-full-146-tp4-female-01-davydenko-3.mp3 crowd-huge-full-147-tp4-male-01-davydenko-3.mp3
+crowd-calls-djokovic       1.00 once crowd-huge-full-148-djokovic-18--group-cheering.mp3 crowd-huge-full-149-female03-djokovic-1.mp3 crowd-huge-full-150-female03-djokovic-2.mp3 crowd-huge-full-151-male01-jokovic-2.mp3 crowd-huge-full-152-male03-jokovic-2.mp3 crowd-huge-full-153-tp4-female-01-jokovic-2.mp3 crowd-huge-full-154-tp4-male-01-jokovic-2.mp3
+crowd-calls-federer        1.00 once crowd-huge-full-155-federer-22--group-cheering.mp3 crowd-huge-full-156-female01-federer-3.mp3 crowd-huge-full-157-female02-federer-2.mp3 crowd-huge-full-158-female03-federer-1.mp3 crowd-huge-full-159-female03-federer-2.mp3 crowd-huge-full-160-male03-federer-2.mp3 crowd-huge-full-161-male05-federer-2.mp3 crowd-huge-full-163-tp4-male-01-federer-3.mp3 crowd-huge-full-162-rndshortshout-01.mp3
+crowd-calls-ivanovic       1.00 once crowd-huge-full-164-female01-ivanovic-3.mp3 crowd-huge-full-165-female02-ivanovic-2.mp3 crowd-huge-full-166-female03-ivanovic-2.mp3 crowd-huge-full-167-female03-ivanovic-3.mp3 crowd-huge-full-168-ivanovic-01--group-cheering.mp3 crowd-huge-full-169-male01-ivanovic-1.mp3 crowd-huge-full-170-male01-ivanovic-2.mp3 crowd-huge-full-171-male01-ivanovic-3.mp3 crowd-huge-full-172-male03-ivanovic-3.mp3 crowd-huge-full-173-tp4-male-01-ivanovic-2.mp3
+crowd-calls-jankovic       1.00 once crowd-huge-full-174-female01-jankovic-1.mp3 crowd-huge-full-175-female03-jankovic-3.mp3 crowd-huge-full-176-jankovic-14--group-cheering.mp3 crowd-huge-full-177-male01-jankovic-1.mp3 crowd-huge-full-178-male03-jankovic-3.mp3 crowd-huge-full-179-tp4-female-01-jankovic-3.mp3 crowd-huge-full-180-tp4-male-01-jankovic-2.mp3
+crowd-calls-lendl          1.00 once crowd-huge-full-181-female03-lendl-2.mp3 crowd-huge-full-182-female03-lendl-3.mp3 crowd-huge-full-183-lendl-12--group-cheering.mp3 crowd-huge-full-184-male01-lendl-1.mp3 crowd-huge-full-185-male01-lendl-2.mp3 crowd-huge-full-186-male01-lendl-3.mp3 crowd-huge-full-187-male04-lendl-3.mp3
+crowd-calls-murray         1.00 once crowd-huge-full-188-andy-03--group-cheering.mp3 crowd-huge-full-189-female02-murray-2.mp3 crowd-huge-full-190-female03-murray-1.mp3 crowd-huge-full-191-female03-murray-2.mp3 crowd-huge-full-192-female03-murray-3.mp3 crowd-huge-full-193-male03-murray-2.mp3 crowd-huge-full-194-male05-murray-2.mp3 crowd-huge-full-195-tp4-female-02-murray-3.mp3 crowd-huge-full-196-tp4-male-01-murray-2.mp3 crowd-huge-full-197-tp4-male-01-murray-3.mp3
+crowd-calls-nadal          1.00 once crowd-huge-full-198-female03-nadal-1.mp3 crowd-huge-full-199-female03-nadal-2.mp3 crowd-huge-full-200-male01-nadal-1.mp3 crowd-huge-full-201-male03-nadal-1.mp3 crowd-huge-full-202-rafael-21--group-cheering.mp3 crowd-huge-full-203-rafael-21-alt--group-cheering-.mp3 crowd-huge-full-204-tp4-male-01-nadal-2.mp3 crowd-huge-full-205-tp4-male-01-nadal-3.mp3
+crowd-calls-rafter         1.00 once crowd-huge-full-206-female03-rafter-2.mp3 crowd-huge-full-207-female03-rafter-3.mp3 crowd-huge-full-208-male01-rafter-1.mp3 crowd-huge-full-209-male03-rafter-2.mp3 crowd-huge-full-210-rafter-19--group-cheering.mp3 crowd-huge-full-211-tp4-male-01-rafter-2.mp3 crowd-huge-full-212-tp4-male-01-rafter-3.mp3
+crowd-calls-roddick        1.00 once crowd-huge-full-213-female02-roddick-1.mp3 crowd-huge-full-214-female03-roddick-2.mp3 crowd-huge-full-215-female03-roddick-3.mp3 crowd-huge-full-218-roddick-04--group-cheering.mp3 crowd-huge-full-219-tp4-male-01-roddick-3.mp3 crowd-huge-full-216-rndlongshout-10.mp3 crowd-huge-full-217-rndshortshout-07.mp3
+crowd-calls-safina         1.00 once crowd-huge-full-220-dinara-09--group-cheering.mp3 crowd-huge-full-221-female01-safina-3.mp3 crowd-huge-full-222-female03-safina-1.mp3 crowd-huge-full-223-female03-safina-3.mp3 crowd-huge-full-224-male01-safina-2.mp3 crowd-huge-full-225-male03-safina-3.mp3 crowd-huge-full-226-tp4-male-01-safina-3.mp3
+crowd-calls-sampras        1.00 once crowd-huge-full-227-female01-sampras-2.mp3 crowd-huge-full-228-female02-sampras-1.mp3 crowd-huge-full-229-female03-sampras-1.mp3 crowd-huge-full-230-female03-sampras-2.mp3 crowd-huge-full-231-female03-sampras-3.mp3 crowd-huge-full-232-male03-sampras-3.mp3 crowd-huge-full-233-male04-sampras-2.mp3 crowd-huge-full-234-male05-sampras-2.mp3 crowd-huge-full-235-sampras-20--group-cheering.mp3 crowd-huge-full-236-tp4-male-01-sampras-3.mp3
+crowd-calls-simon          1.00 once crowd-huge-full-237-simon-group-cheering-11.mp3 crowd-huge-full-238-tp4-female-01-simon-2.mp3 crowd-huge-full-239-tp4-female-01-simon-3.mp3 crowd-huge-full-240-tp4-male-01-simon-2.mp3 crowd-huge-full-241-tp4-male-02-simon-1.mp3 crowd-huge-full-242-tp4-male-fr-02-simon-2.mp3 crowd-huge-full-243-tp4-male-fr-03-simon-3.mp3
+crowd-calls-tomic          1.00 once crowd-huge-full-244-female02-tomic-1.mp3 crowd-huge-full-245-female02-tomic-3.mp3 crowd-huge-full-246-female03-tomic-2.mp3 crowd-huge-full-247-female03-tomic-3.mp3 crowd-huge-full-248-male01-tomic-3.mp3 crowd-huge-full-250-tomic-05--group-cheering.mp3 crowd-huge-full-249-tp4-male-01-tomic-2.mp3
+crowd-calls-wawrinka       1.00 once crowd-huge-full-251-female01-wawrinka-2.mp3 crowd-huge-full-252-female02-wawrinka-2.mp3 crowd-huge-full-253-female03-wawrinka-1.mp3 crowd-huge-full-254-female03-wawrinka-2.mp3 crowd-huge-full-255-female03-wawrinka-3.mp3 crowd-huge-full-256-male01-wawrinka-1.mp3 crowd-huge-full-257-tp4-male-01-wawrinka-3.mp3
+crowd-calls-williams       1.00 once crowd-huge-full-258-female01-williams-3.mp3 crowd-huge-full-259-female03-williams-1.mp3 crowd-huge-full-260-female03-williams-2.mp3 crowd-huge-full-261-female03-williams-3.mp3 crowd-huge-full-262-male03-williams-1.mp3 crowd-huge-full-263-male03-williams-2.mp3 crowd-huge-full-264-male05-williams-2.mp3 crowd-huge-full-265-tp4-male-01-williams-3.mp3 crowd-huge-full-266-williams-23--group-cheering.mp3
+crowd-calls-wozniacki      1.00 once crowd-huge-full-267-caroline-08--group-cheering.mp3 crowd-huge-full-268-female02-wozniaky-2.mp3 crowd-huge-full-269-female02-wozniaky-3.mp3 crowd-huge-full-270-female03-wozniaky-3.mp3 crowd-huge-full-271-male01-wozniaky-2.mp3 crowd-huge-full-272-male04-wozniaky-2.mp3 crowd-huge-full-273-tp4-male-01-wozniaky-2.mp3
+crowd-calls-zvonareva      1.00 once crowd-huge-full-274-female01-zvonareva-3.mp3 crowd-huge-full-275-female03-zvonareva-2.mp3 crowd-huge-full-276-female03-zvonareva-3.mp3 crowd-huge-full-277-male03-zvonareva-2.mp3 crowd-huge-full-278-male04-zvonareva-2.mp3 crowd-huge-full-279-male05-zvonareva-2.mp3 crowd-huge-full-280-zvonareva-25--group-cheering.mp3
+crowd-murmurs              1.00 loop crowd-huge-full-006-hubbub-interpoint.flac
+crowd-excited              1.00 loop crowd-huge-full-005-excitement-loop.flac
+surroundings               0.13 loop venue-arthurashe-000-ambiancestadium-size-4.flac

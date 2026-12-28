@@ -1,0 +1,734 @@
+# How the ball of every shot flies and bounces, and how hard and well it can be hit. Change a number, load the game again, and it is so.
+#
+# aim               the target in targets.txt; aim-return: when a serve is returned
+# formulas          the formulas that work out the strike; the second for the return of a serve
+# power             for each of five grades of swing, very good, good, normal, bad, very bad: the least and the most power, 0 to 1
+# aiming            the same for how near to the lines it is aimed: 0 safe, 1 on the lines
+# error             the same for how much of the danger of a mistake counts, 0 to 1
+#                   (Every swing says itself how it is graded; most are very good or good.)
+# strong            what a shot of full power keeps to: seconds of flight, launch-speed in km/h, or height in metres it rises to.
+# weak              what it comes nearer to with less power: the same, or seconds more than that
+#                   One number, or a curve by the distance to the target in cm; "at" a height of the contact in cm: a curve for each.
+# lift, push, side  the force of the spin in newtons: up, forward, sideways; from ... to ..., between which a shot varies.
+#                   One number, or a curve by the height of the contact in metres
+# drag              what the air takes from its speed
+# bounce-slows      the share of its speed it loses at the bounce, by the lift
+# bounce-unspins    the share of its spin it keeps, by the lift
+# bounce-rises      the angle at which it leaves the ground, by the one at which it comes, in radians
+# bounce-turns      how far it turns aside, by the force to the side
+
+shot TopSpinFinesse      
+    aim                  TopSpinFinesse
+    formulas             TopSpinFinesse ReturnTopSpinFinesse
+    power                0.2 1, 0.2 1, 0 0.9, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 1, 0 1, 0 1, 0 1, 0.2 1
+    strong               launch-speed 500 80, 3000 135
+    weak                 height 500 1.5, 3000 2.25
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.4, 1.2 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.0525
+    bounce-slows         -0.4 0.05, 0 -0.2
+    bounce-unspins       -0.4 0.9, 0 0.7
+    bounce-rises         0 0, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot SliceFinesse        
+    aim                  SliceFinesse
+    formulas             SliceFinesse ReturnSliceFinesse
+    power                0.3 1, 0.3 1, 0 0.8, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0 1, 0 1
+    strong               launch-speed 500 70, 3000 120
+    weak                 height 500 1.25, 3000 1.25
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 0.1, 1.2 0.3
+    push-from            0.05
+    push-to              0.05
+    side-from            0
+    side-to              0
+    drag                 0.04
+    bounce-slows         0 0, 0.4 0.125
+    bounce-unspins       0 0.75, 0.4 0.5
+    bounce-rises         0.1 0.125, 1.5 1.55
+    bounce-turns         0 0, 1 0
+
+shot FlatFinesse         
+    aim                  FlatFinesse
+    aim-return           FlatReturn
+    formulas             FlatFinesse ReturnFlatFinesse
+    power                0.2 1, 0.2 1, 0 0.9, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0 1, 0.2 1
+    strong               launch-speed 500 120, 3000 130
+    weak                 height 500 1.55, 3000 3
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.2, 1.2 -0.1
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.2 0.1, 0 -0.2
+    bounce-unspins       -0.2 0.75, 0 0.5
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot LobFinesse          
+    aim                  LobNormal
+    formulas             Lob Lob
+    power                0.4 1, 0.3 1, 0.2 0.7, 0.1 0.5, 0 0.1
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 1, 0 1, 0 1, 0 1, 0 1
+    strong               seconds 500 1.4, 3000 1.65
+    weak                 height 500 0.4, 3000 0.4
+    lift-from            0.5 -0.2, 1.2 -0.2
+    lift-to              0.5 0, 1.2 0
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.05
+    bounce-slows         -0.2 -0.1, 0 -0.1
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.1, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot TopSpinMedium       
+    aim                  TopSpinNormal
+    formulas             TopSpinMedium ReturnTopSpinFinesse
+    power                0.3 1, 0.3 1, 0 0.8, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0 1, 0.2 1
+    strong               launch-speed 500 80, 3000 135
+    weak                 height 500 1.75, 3000 2.5
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.4, 1.2 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.0525
+    bounce-slows         -0.4 0.05, 0 -0.2
+    bounce-unspins       -0.4 0.9, 0 0.7
+    bounce-rises         0 0, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot SliceMedium         
+    aim                  SliceNormal
+    formulas             SliceMedium ReturnSliceFinesse
+    power                0.3 1, 0.3 1, 0 0.8, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0 1, 0 1
+    strong               launch-speed 500 80, 3000 120
+    weak                 height 500 1.75, 3000 1.75
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 0.1, 1.2 0.3
+    push-from            0.05
+    push-to              0.05
+    side-from            0
+    side-to              0
+    drag                 0.04
+    bounce-slows         0 0, 0.4 0.15
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.125, 1.5 1.55
+    bounce-turns         0 0, 1 0
+
+shot FlatMedium          
+    aim                  FlatNormal
+    aim-return           FlatReturn
+    formulas             FlatMedium ReturnFlatFinesse
+    power                0.3 1, 0.3 1, 0 0.8, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0 1, 0.2 1
+    strong               launch-speed 500 130, 3000 140
+    weak                 height 500 1.5, 3000 3.25
+    lift-from            0.5 0, 1.4 0
+    lift-to              0.5 -0.3, 1.4 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.0475
+    bounce-slows         -0.2 0.1, 0 -0.15
+    bounce-unspins       -0.2 0.75, 0 0.5
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot LobMedium           
+    aim                  LobNormal
+    formulas             Lob Lob
+    power                0.4 1, 0.3 1, 0.2 0.7, 0.1 0.5, 0 0.1
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 1, 0 1, 0 1, 0 1, 0 1
+    strong               seconds 500 1.45, 3000 1.7
+    weak                 height 500 0.4, 3000 0.4
+    lift-from            0.5 -0.2, 1.2 -0.2
+    lift-to              0.5 0, 1.2 0
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.05
+    bounce-slows         -0.2 -0.1, 0 -0.1
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.1, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot TopSpinPowerful     
+    aim                  TopSpinNormal
+    formulas             TopSpinPower ReturnTopSpinFinesse
+    power                0.2 1, 0.2 1, 0 0.8, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0 0.8, 0.2 1
+    strong               launch-speed 500 90, 3000 140
+    weak                 height 500 1.5, 3000 2.25
+    lift-from            0.8 0, 1.2 0
+    lift-to              0.8 -0.4, 1.2 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.05
+    bounce-slows         -0.4 0.05, 0 -0.05
+    bounce-unspins       -0.4 0.9, 0 0.7
+    bounce-rises         0 0, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot SlicePowerful       
+    aim                  SliceNormal
+    formulas             SlicePower ReturnSliceFinesse
+    power                0.2 1, 0.2 1, 0 0.8, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0 1, 0 1
+    strong               launch-speed 500 80, 3000 125
+    weak                 height 500 1.5, 3000 1.5
+    lift-from            0.8 0, 1.2 0
+    lift-to              0.8 0.1, 1.2 0.3
+    push-from            0.05
+    push-to              0.05
+    side-from            0
+    side-to              0
+    drag                 0.04
+    bounce-slows         0 0, 0.4 0.15
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.125, 1.5 1.55
+    bounce-turns         0 0, 1 0
+
+shot FlatPowerful        
+    aim                  FlatNormal
+    aim-return           FlatReturn
+    formulas             FlatPower ReturnFlatFinesse
+    power                0.2 1, 0.2 1, 0 0.8, 0 0.5, 0 0.3
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0 1, 0 1
+    strong               launch-speed 500 140, 3000 150
+    weak                 height 500 1, 3000 3
+    lift-from            0.8 0, 1.2 0
+    lift-to              0.8 -0.3, 1.2 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.05
+    bounce-slows         -0.2 0.1, 0 -0.15
+    bounce-unspins       -0.2 0.75, 0 0.5
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot LobPowerful         
+    aim                  LobNormal
+    formulas             Lob Lob
+    power                0.4 1, 0.3 1, 0.2 0.7, 0.1 0.5, 0 0.1
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 1, 0 1, 0 1, 0 1, 0 1
+    strong               seconds 500 1.25, 3000 1.5
+    weak                 height 500 1, 3000 1
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.4, 1.2 -0.4
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.05
+    bounce-slows         -0.4 -0.1, 0 -0.1
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.1, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot TopSpinRisky        
+    aim                  TopSpinRisky
+    formulas             TopSpinRisk Risk
+    power                0.5 1, 0.5 1, 0.5 0.1, 0.2 0.8, 0.2 0.8
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.9, 0 1, 0 1, 0.1 1, 0.2 1
+    strong               launch-speed 500 60, 3000 140
+    weak                 height 500 1.5, 3000 2.25
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.6, 1.2 -0.4
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.4 0.05, 0 -0.1
+    bounce-unspins       -0.4 0.9, 0 0.7
+    bounce-rises         0 0, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot SliceRisky          
+    aim                  SliceRisky
+    formulas             SliceRisk Risk
+    power                0.6 1, 0.6 1, 0.6 1, 0.4 0.8, 0.4 0.8
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.9, 0 1, 0 1, 0.1 1, 0.2 1
+    strong               launch-speed 500 110, 2500 120
+    weak                 height 500 0.5, 2500 1
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 0.2, 1.2 0.3
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         0 0.05, 0.3 0.1
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.125, 1.5 1.525
+    bounce-turns         0 0, 1 0
+
+shot FlatRisky           
+    aim                  FlatRisky
+    aim-return           FlatReturn
+    formulas             FlatRisk Risk
+    power                0.6 1, 0.6 1, 0.6 1, 0.4 0.8, 0.4 0.8
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.9, 0 1, 0 1, 0 1, 0 1
+    strong               launch-speed 500 135, 3000 145
+    weak                 height 500 0.5, 3000 1.5
+    lift-from            0.5 0, 1.4 0
+    lift-to              0.5 -0.3, 1.4 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.05
+    bounce-slows         -0.2 0.1, 0 -0.2
+    bounce-unspins       -0.2 0.75, 0 0.5
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot LobRisky            
+    aim                  LobNormal
+    formulas             Lob Lob
+    power                0.4 1, 0.3 1, 0.2 0.7, 0.1 0.5, 0 0.1
+    aiming               0.2 0.6, 0.2 0.6, 0 0.4, 0 0.1, 0 0.1
+    error                0 0.2, 0 0.3, 0 0.4, 0 0.5, 0 0.6
+    strong               seconds 500 1.5, 3000 2.5
+    weak                 height 500 1, 3000 1
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.3, 1.2 -0.1
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         0 0.01, 0.3 0.05
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.15, 1.5 1.55
+    bounce-turns         0 0, 1 0
+
+shot TopSpinVolley       
+    aim                  PowerVolley
+    formulas             VolleyPower VolleyPower
+    power                0.4 1, 0.4 1, 0.2 0.8, 0 0.6, 0 0.6
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 1, 0 1, 0 1, 0 1, 0 1
+    strong               seconds at 300: 120 0.25, 180 0.25
+    strong               seconds at 3000: 120 0.85, 180 0.85
+    weak                 seconds at 300: 120 0.6, 180 0.8
+    weak                 seconds at 3000: 120 0.6, 180 0.8
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.05, 1.2 -0.05
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.05 0.05, 0 -0.1
+    bounce-unspins       0 0.5, 0.9 0.5
+    bounce-rises         0.1 0.1, 0.7 0.7
+    bounce-turns         0 0, 1 0
+
+shot SliceVolley         
+    aim                  SliceVolley
+    formulas             VolleySlice VolleySlice
+    power                0.4 1, 0.4 1, 0.2 0.8, 0 0.6, 0 0.6
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 1, 0 1, 0 1, 0 1, 0 1
+    strong               seconds at 300: 120 0.5, 180 0.3
+    strong               seconds at 3000: 120 1.3, 180 1
+    weak                 seconds at 300: 120 0.5, 180 0.5
+    weak                 seconds at 3000: 120 0.6, 180 0.6
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.05, 1.2 -0.05
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.05 -0.05, 0 -0.1
+    bounce-unspins       0 0.5, 0.9 0.5
+    bounce-rises         0.1 0.1, 0.7 0.7
+    bounce-turns         0 0, 1 0
+
+shot DropVolley          
+    aim                  DropVolley
+    formulas             VolleyDrop VolleyDrop
+    power                0.4 1, 0.4 1, 0.3 0.8, 0 0.6, 0 0.6
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 1, 0 1, 0 1, 0 1, 0 1
+    strong               seconds at 300: 120 0.7, 180 0.5
+    strong               seconds at 3000: 120 1.5, 180 1.4
+    weak                 seconds 300 0.4, 3000 0.4
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.05, 1.2 -0.05
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.05 0.05, 0 -0.05
+    bounce-unspins       0 0.5, 0.9 0.5
+    bounce-rises         0.1 0.1, 0.7 0.7
+    bounce-turns         0 0, 1 0
+
+shot FlatVolley          
+    aim                  FlatVolley
+    formulas             VolleyStandard VolleyStandard
+    power                0.4 1, 0.4 1, 0.2 0.8, 0 0.6, 0 0.6
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 1, 0 1, 0 1, 0 1, 0 1
+    strong               seconds at 300: 120 0.2, 180 0.2
+    strong               seconds at 3000: 120 1.2, 180 1
+    weak                 seconds at 300: 120 0.8, 180 0.5
+    weak                 seconds at 3000: 120 0.6, 180 0.6
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.05, 1.2 -0.05
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.05 0.05, 0 -0.1
+    bounce-unspins       0 0.5, 0.9 0.5
+    bounce-rises         0.1 0.1, 0.7 0.7
+    bounce-turns         0 0, 1 0
+
+shot Serve_TopSpinMedium 
+    aim                  ServeNormal
+    formulas             ServeSpinMedium
+    strong               launch-speed 150
+    weak                 seconds 0.4
+    lift-from            50 -0.05, 120 -0.05
+    lift-to              50 -0.5, 120 -0.5
+    push-from            0
+    push-to              0.2
+    side-from            0
+    side-to              -0.1
+    drag                 0.045
+    bounce-slows         -0.5 0, -0.05 0
+    bounce-unspins       -0.5 0.5, -0.05 0.5
+    bounce-rises         0 0, 1.5 1.475
+    bounce-turns         0 0, 0.2 0.3
+
+shot Serve_TopSpinPowerful 
+    aim                  ServeNormal
+    formulas             ServeSpinPowerful
+    strong               launch-speed 150
+    weak                 seconds 0.4
+    lift-from            50 -0.05, 120 -0.05
+    lift-to              50 -0.5, 120 -0.5
+    push-from            0
+    push-to              0.2
+    side-from            0
+    side-to              -0.1
+    drag                 0.045
+    bounce-slows         -0.5 0, -0.05 0
+    bounce-unspins       -0.5 0.5, -0.05 0.5
+    bounce-rises         0 0, 1.5 1.475
+    bounce-turns         0 0, 0.2 0.3
+
+shot Serve_TopSpinFinesse 
+    aim                  ServeNormal
+    formulas             ServeSpinFinesse
+    strong               launch-speed 150
+    weak                 seconds 0.4
+    lift-from            50 -0.2, 120 -0.2
+    lift-to              50 -0.5, 120 -0.5
+    push-from            0
+    push-to              0.2
+    side-from            0
+    side-to              -0.1
+    drag                 0.045
+    bounce-slows         -0.5 0, -0.05 0
+    bounce-unspins       -0.5 0.5, -0.05 0.5
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 0.2 0.3
+
+shot Serve_SliceMedium   
+    aim                  ServeSlice
+    formulas             ServeSpinMedium
+    strong               launch-speed 140
+    weak                 seconds 0.3
+    lift-from            50 0, 120 0
+    lift-to              50 0.05, 120 0.05
+    push-from            0
+    push-to              0.2
+    side-from            -0.1
+    side-to              -0.7
+    drag                 0.045
+    bounce-slows         0 0, 0.05 0.05
+    bounce-unspins       0 0.95, 0.05 0.95
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot Serve_SlicePowerful 
+    aim                  ServeSlice
+    formulas             ServeSpinPowerful
+    strong               launch-speed 140
+    weak                 seconds 0.3
+    lift-from            50 0, 120 0
+    lift-to              50 0.05, 120 0.05
+    push-from            0
+    push-to              0.2
+    side-from            -0.1
+    side-to              -0.8
+    drag                 0.045
+    bounce-slows         0 0, 0.05 0.05
+    bounce-unspins       0 0.95, 0.05 0.95
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot Serve_SliceFinesse  
+    aim                  ServeSlice
+    formulas             ServeSpinFinesse
+    strong               launch-speed 140
+    weak                 seconds 0.3
+    lift-from            50 0, 120 0
+    lift-to              50 0.05, 120 0.05
+    push-from            0
+    push-to              0.2
+    side-from            -0.1
+    side-to              -0.7
+    drag                 0.045
+    bounce-slows         0 0, 0.05 0.05
+    bounce-unspins       0 0.95, 0.05 0.95
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot Serve_FlatMedium    
+    aim                  ServeNormal
+    formulas             ServeFlatMedium
+    strong               launch-speed 190
+    weak                 seconds 0.5
+    lift-from            50 -0.2, 120 -0.2
+    lift-to              50 -0.2, 120 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.2 0.05, -0.05 0.01
+    bounce-unspins       -0.2 0.75, -0.05 0.5
+    bounce-rises         0 0, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot Serve_FlatPowerful  
+    aim                  ServeNormal
+    formulas             ServeFlatPowerful
+    strong               launch-speed 190
+    weak                 seconds 0.5
+    lift-from            50 -0.2, 120 -0.2
+    lift-to              50 -0.2, 120 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.2 0.05, -0.05 0.01
+    bounce-unspins       -0.2 0.75, -0.05 0.5
+    bounce-rises         0 0, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot Serve_FlatFinesse   
+    aim                  ServeNormal
+    formulas             ServeFlatFinesse
+    strong               launch-speed 190
+    weak                 seconds 0.5
+    lift-from            50 -0.2, 120 -0.2
+    lift-to              50 -0.2, 120 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.2 0.05, -0.05 0.01
+    bounce-unspins       -0.2 0.75, -0.05 0.5
+    bounce-rises         0 0, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot Serve_AdvancedTopSpin 
+    aim                  ServeAdvanced
+    formulas             AdvancedServe
+    strong               launch-speed 150
+    weak                 seconds 0.3
+    lift-from            50 -0.2, 120 -0.2
+    lift-to              50 -0.5, 120 -0.5
+    push-from            0
+    push-to              0.2
+    side-from            0
+    side-to              -0.1
+    drag                 0.045
+    bounce-slows         -0.5 0, -0.05 0
+    bounce-unspins       -0.5 0.5, -0.05 0.5
+    bounce-rises         0 0, 1.5 1.475
+    bounce-turns         0 0, 0.2 0.3
+
+shot Serve_AdvancedSlice 
+    aim                  ServeAdvanced
+    formulas             AdvancedServe
+    strong               launch-speed 140
+    weak                 seconds 0.3
+    lift-from            50 0, 120 0
+    lift-to              50 0.05, 120 0.05
+    push-from            0
+    push-to              0.2
+    side-from            -0.1
+    side-to              -0.8
+    drag                 0.045
+    bounce-slows         0 0, 0.05 0.05
+    bounce-unspins       0 0.95, 0.05 0.95
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot Serve_AdvancedFlat  
+    aim                  ServeAdvanced
+    formulas             AdvancedServe
+    strong               launch-speed 190
+    weak                 seconds 0.3
+    lift-from            50 -0.2, 120 -0.2
+    lift-to              50 -0.2, 120 -0.2
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.2 0.05, -0.05 0.01
+    bounce-unspins       -0.2 0.75, -0.05 0.5
+    bounce-rises         0 0, 1.5 1.45
+    bounce-turns         0 0, 1 0
+
+shot DropShotNormal      
+    aim                  DropShotNormal
+    formulas             DropShot DropShot
+    power                0.3 1, 0.3 1, 0.3 1, 0.1 0.5, 0 0.1
+    aiming               0 1, 0 1, 0 1, 0 1, 0 1
+    error                0 0.8, 0 0.9, 0 1, 0.1 1, 0.2 1
+    strong               seconds 500 1.1, 3000 1.6
+    weak                 seconds 500 0.1, 3000 0.1
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 0.05, 1.2 0.05
+    push-from            0.05
+    push-to              0.05
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         0 0.05, 0.3 0.15
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.125, 1.5 1.55
+    bounce-turns         0 0, 1 0
+
+shot SmashNormal         
+    aim                  SmashNormal
+    formulas             Smash Smash
+    power                0.4 1, 0.3 1, 0.2 0.7, 0.1 0.5, 0 0.1
+    aiming               0.2 0.6, 0.2 0.6, 0 0.6, 0 0.5, 0 0.5
+    error                0 0.4, 0 0.5, 0 0.6, 0 0.7, 0 0.8
+    strong               launch-speed 500 140, 2500 160
+    weak                 launch-speed 500 40, 2500 60
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.2, 1.2 -0.05
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.2 0.05, 0 0
+    bounce-unspins       -0.2 0.5, 0 0.25
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot DefensiveShot       
+    aim                  DefensiveShot
+    formulas             none Smash
+    power                0.4 1, 0.3 1, 0.2 0.9, 0.1 0.6, 0 0.1
+    aiming               0.2 0.6, 0.2 0.6, 0 0.6, 0 0.5, 0 0.5
+    error                0 0.4, 0 0.5, 0 0.6, 0.1 0.7, 0.2 0.8
+    strong               launch-speed 500 100, 2500 150
+    weak                 height 500 1, 2500 3
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.2, 1.2 -0.05
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.045
+    bounce-slows         -0.2 0.1, 0 0
+    bounce-unspins       -0.2 0.75, 0 0.5
+    bounce-rises         0 0, 1.5 1.5
+    bounce-turns         0 0, 1 0
+
+shot Wood                
+    aim                  LobNormal
+    formulas             Lob Lob
+    power                0.4 1, 0.3 1, 0.2 0.7, 0.1 0.5, 0 0.1
+    aiming               0.2 0.6, 0.2 0.6, 0 0.4, 0 0.1, 0 0.1
+    error                0 0.5, 0 0.5, 0 0.5, 0 0.5, 0 0.5
+    strong               seconds 500 2.6, 3000 3
+    weak                 height 500 0, 3000 0
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.05, 1.2 -0.05
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.05
+    bounce-slows         -0.05 -0.2, 0 -0.2
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.15, 1.5 1.55
+    bounce-turns         0 0, 1 0
+
+shot WoodDown            
+    aim                  LobNormal
+    formulas             Lob Lob
+    power                0.4 1, 0.3 1, 0.2 0.7, 0.1 0.5, 0 0.1
+    aiming               0.2 0.6, 0.2 0.6, 0 0.4, 0 0.1, 0 0.1
+    error                0 0.5, 0 0.5, 0 0.5, 0 0.5, 0 0.5
+    strong               seconds 100 0.2, 600 0.4
+    weak                 height 500 0, 3000 0
+    lift-from            0.5 0, 1.2 0
+    lift-to              0.5 -0.05, 1.2 -0.05
+    push-from            0
+    push-to              0
+    side-from            0
+    side-to              0
+    drag                 0.05
+    bounce-slows         -0.05 0.15, 0 0.15
+    bounce-unspins       0 0.75, 0.3 0.5
+    bounce-rises         0.1 0.15, 1.5 1.55
+    bounce-turns         0 0, 1 0
+

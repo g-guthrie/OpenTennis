@@ -1,0 +1,584 @@
+# The players. Change a number or a word, and load the game again.
+#
+# Ratings go from 0 to 100; below 30 is as bad as 30. Up to three talents each.
+# sex: man, woman. plays-with: right, left. backhand-is: one-handed, two-handed. temper: calm, usual, fiery.
+# computer, how it plays him: all-rounder, attacks-from-the-baseline, defends-from-the-baseline, serves-and-volleys.
+# swings-like, serves-like, returns-like, reacts-like: whose movements he has: Federer Nadal Default Djokovic Ivanovic Jankovic Williams Safina Agassi Murray Sampras Roddick Pro Henin Default2 Courier Wozniacki.
+#   Not everybody has all of them; "Default" always works.
+# voice: 1, 2 or 3. grunts: never, or any of on-serves on-hard-shots when-stretched.
+# talents: Amazing1stVolley ApproachShotsExpert BetterOnLongRallies CrushingPassingShot DieselHardHitter DieselReturner DieselServer DropShotArtist Fatality FocusService HighlyFlammable InsideOutMaster InstantRocket LowVolleySpecialist PassingShotSniper PoisonedSlices PowerfulShotCounter ReachSwingsExpert ReturnServeCounter SemiVolleyKing ServeStickBerserker SliceInvasion SmellOfBlood SpectacularVolleys SpinServeMaster TenaciousCockroach TopSpinInvasion WrongFootExpert.
+
+player Federer
+  sex          man
+  height       186
+  plays-with   right
+  backhand-is  one-handed
+  serve        60
+  return       62
+  forehand     93
+  backhand     63
+  volley       64
+  power        79
+  speed        65
+  stamina      74
+  talents      PowerfulShotCounter PassingShotSniper InsideOutMaster
+  temper       calm
+  computer     all-rounder
+  swings-like  Federer
+  serves-like  Default
+  returns-like Federer
+  reacts-like  Federer
+  voice        2
+  grunts       on-hard-shots
+
+player Nadal
+  sex          man
+  height       185
+  plays-with   left
+  backhand-is  two-handed
+  serve        61
+  return       61
+  forehand     82
+  backhand     74
+  volley       40
+  power        73
+  speed        83
+  stamina      92
+  talents      PowerfulShotCounter ReachSwingsExpert TenaciousCockroach
+  temper       fiery
+  computer     attacks-from-the-baseline
+  swings-like  Nadal
+  serves-like  Nadal
+  returns-like Nadal
+  reacts-like  Nadal
+  voice        3
+  grunts       on-serves on-hard-shots when-stretched
+
+player Djokovic
+  sex          man
+  height       188
+  plays-with   right
+  backhand-is  two-handed
+  serve        62
+  return       77
+  forehand     83
+  backhand     78
+  volley       40
+  power        74
+  speed        67
+  stamina      74
+  talents      ReturnServeCounter SemiVolleyKing HighlyFlammable
+  temper       fiery
+  computer     attacks-from-the-baseline
+  swings-like  Djokovic
+  serves-like  Djokovic
+  returns-like Djokovic
+  reacts-like  Djokovic
+  voice        3
+  grunts       on-hard-shots
+
+player Murray
+  sex          man
+  height       190
+  plays-with   right
+  backhand-is  two-handed
+  serve        55
+  return       83
+  forehand     84
+  backhand     74
+  volley       46
+  power        68
+  speed        74
+  stamina      71
+  talents      ReachSwingsExpert WrongFootExpert PoisonedSlices
+  temper       fiery
+  computer     defends-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Murray
+  voice        1
+  grunts       on-serves on-hard-shots when-stretched
+
+player Roddick
+  sex          man
+  height       188
+  plays-with   right
+  backhand-is  two-handed
+  serve        90
+  return       54
+  forehand     71
+  backhand     61
+  volley       46
+  power        91
+  speed        59
+  stamina      68
+  talents      FocusService DieselReturner HighlyFlammable
+  temper       fiery
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Roddick
+  returns-like Default
+  reacts-like  Roddick
+  voice        2
+  grunts       on-serves when-stretched
+
+player Davydenko
+  sex          man
+  height       178
+  plays-with   right
+  backhand-is  two-handed
+  serve        72
+  return       63
+  forehand     73
+  backhand     78
+  volley       39
+  power        73
+  speed        66
+  stamina      91
+  talents      DieselHardHitter Fatality DieselServer
+  temper       calm
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        2
+  grunts       on-serves on-hard-shots when-stretched
+
+player Simon
+  sex          man
+  height       180
+  plays-with   right
+  backhand-is  two-handed
+  serve        56
+  return       65
+  forehand     80
+  backhand     70
+  volley       50
+  power        66
+  speed        72
+  stamina      76
+  talents      WrongFootExpert SliceInvasion DieselHardHitter
+  temper       usual
+  computer     defends-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        2
+  grunts       on-hard-shots when-stretched
+
+player Blake
+  sex          man
+  height       185
+  plays-with   right
+  backhand-is  one-handed
+  serve        79
+  return       68
+  forehand     74
+  backhand     59
+  volley       53
+  power        82
+  speed        65
+  stamina      70
+  talents      FocusService CrushingPassingShot Fatality
+  temper       usual
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        1
+  grunts       on-serves when-stretched
+
+player Wawrinka
+  sex          man
+  height       183
+  plays-with   right
+  backhand-is  one-handed
+  serve        67
+  return       54
+  forehand     72
+  backhand     77
+  volley       64
+  power        68
+  speed        61
+  stamina      77
+  talents      Amazing1stVolley DieselReturner CrushingPassingShot
+  temper       usual
+  computer     defends-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        2
+  grunts       on-serves
+
+player Tomic
+  sex          man
+  height       193
+  plays-with   right
+  backhand-is  two-handed
+  serve        74
+  return       52
+  forehand     71
+  backhand     61
+  volley       40
+  power        75
+  speed        50
+  stamina      70
+  talents      SpinServeMaster ServeStickBerserker
+  temper       usual
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        2
+  grunts       never
+
+player Agassi
+  sex          man
+  height       180
+  plays-with   right
+  backhand-is  two-handed
+  serve        57
+  return       80
+  forehand     91
+  backhand     81
+  volley       39
+  power        68
+  speed        70
+  stamina      74
+  talents      DieselReturner WrongFootExpert PowerfulShotCounter
+  temper       usual
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        1
+  grunts       on-serves when-stretched
+
+player Sampras
+  sex          man
+  height       185
+  plays-with   right
+  backhand-is  one-handed
+  serve        83
+  return       69
+  forehand     77
+  backhand     57
+  volley       90
+  power        71
+  speed        56
+  stamina      57
+  talents      SpectacularVolleys ApproachShotsExpert DieselHardHitter
+  temper       calm
+  computer     serves-and-volleys
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Sampras
+  voice        1
+  grunts       on-hard-shots when-stretched
+
+player Borg
+  sex          man
+  height       180
+  plays-with   right
+  backhand-is  two-handed
+  serve        57
+  return       52
+  forehand     80
+  backhand     80
+  volley       39
+  power        72
+  speed        75
+  stamina      80
+  talents      TopSpinInvasion SmellOfBlood Fatality
+  temper       calm
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        1
+  grunts       never
+
+player Becker
+  sex          man
+  height       190
+  plays-with   right
+  backhand-is  one-handed
+  serve        79
+  return       62
+  forehand     78
+  backhand     68
+  volley       71
+  power        83
+  speed        51
+  stamina      63
+  talents      Amazing1stVolley DieselServer SpectacularVolleys
+  temper       calm
+  computer     all-rounder
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        2
+  grunts       on-serves
+
+player Courier
+  sex          man
+  height       185
+  plays-with   right
+  backhand-is  two-handed
+  serve        74
+  return       63
+  forehand     77
+  backhand     67
+  volley       41
+  power        76
+  speed        62
+  stamina      80
+  talents      DieselServer Fatality InstantRocket
+  temper       usual
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Courier
+  voice        1
+  grunts       on-serves on-hard-shots when-stretched
+
+player Rafter
+  sex          man
+  height       189
+  plays-with   right
+  backhand-is  one-handed
+  serve        81
+  return       79
+  forehand     60
+  backhand     60
+  volley       89
+  power        55
+  speed        61
+  stamina      60
+  talents      SpectacularVolleys LowVolleySpecialist ApproachShotsExpert
+  temper       usual
+  computer     serves-and-volleys
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        1
+  grunts       when-stretched
+
+player Chang
+  sex          man
+  height       178
+  plays-with   right
+  backhand-is  two-handed
+  serve        52
+  return       67
+  forehand     82
+  backhand     62
+  volley       44
+  power        61
+  speed        92
+  stamina      80
+  talents      BetterOnLongRallies SliceInvasion DropShotArtist
+  temper       calm
+  computer     defends-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        1
+  grunts       never
+
+player Lendl
+  sex          man
+  height       187
+  plays-with   right
+  backhand-is  one-handed
+  serve        64
+  return       55
+  forehand     81
+  backhand     61
+  volley       40
+  power        72
+  speed        68
+  stamina      78
+  talents      ApproachShotsExpert WrongFootExpert
+  temper       calm
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        1
+  grunts       never
+
+player Williams
+  sex          woman
+  height       175
+  plays-with   right
+  backhand-is  two-handed
+  serve        80
+  return       69
+  forehand     75
+  backhand     75
+  volley       41
+  power        80
+  speed        59
+  stamina      76
+  talents      PowerfulShotCounter InstantRocket DieselServer
+  temper       fiery
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Williams
+  voice        3
+  grunts       on-serves on-hard-shots when-stretched
+
+player Wozniacki
+  sex          woman
+  height       177
+  plays-with   right
+  backhand-is  two-handed
+  serve        51
+  return       72
+  forehand     79
+  backhand     74
+  volley       47
+  power        69
+  speed        73
+  stamina      80
+  talents      BetterOnLongRallies SliceInvasion DieselReturner
+  temper       usual
+  computer     defends-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Wozniacki
+  voice        3
+  grunts       when-stretched
+
+player Ivanovic
+  sex          woman
+  height       186
+  plays-with   right
+  backhand-is  two-handed
+  serve        61
+  return       59
+  forehand     79
+  backhand     69
+  volley       43
+  power        73
+  speed        74
+  stamina      82
+  talents      PassingShotSniper WrongFootExpert InsideOutMaster
+  temper       fiery
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Ivanovic
+  returns-like Default
+  reacts-like  Ivanovic
+  voice        3
+  grunts       on-serves on-hard-shots when-stretched
+
+player Safina
+  sex          woman
+  height       185
+  plays-with   right
+  backhand-is  two-handed
+  serve        79
+  return       64
+  forehand     70
+  backhand     60
+  volley       46
+  power        83
+  speed        51
+  stamina      72
+  talents      ServeStickBerserker CrushingPassingShot FocusService
+  temper       calm
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Safina
+  returns-like Default
+  reacts-like  Pro
+  voice        2
+  grunts       on-hard-shots when-stretched
+
+player Jankovic
+  sex          woman
+  height       177
+  plays-with   right
+  backhand-is  two-handed
+  serve        57
+  return       57
+  forehand     79
+  backhand     84
+  volley       43
+  power        69
+  speed        82
+  stamina      79
+  talents      ReachSwingsExpert BetterOnLongRallies Fatality
+  temper       calm
+  computer     defends-from-the-baseline
+  swings-like  Jankovic
+  serves-like  Jankovic
+  returns-like Default
+  reacts-like  Pro
+  voice        2
+  grunts       never
+
+player Zvonareva
+  sex          woman
+  height       172
+  plays-with   right
+  backhand-is  two-handed
+  serve        51
+  return       71
+  forehand     73
+  backhand     73
+  volley       52
+  power        67
+  speed        71
+  stamina      77
+  talents      PoisonedSlices Fatality
+  temper       calm
+  computer     defends-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        1
+  grunts       on-serves
+
+player Bouchard
+  sex          woman
+  height       179
+  plays-with   right
+  backhand-is  two-handed
+  serve        64
+  return       62
+  forehand     76
+  backhand     66
+  volley       52
+  power        63
+  speed        71
+  stamina      71
+  talents      Amazing1stVolley TopSpinInvasion
+  temper       calm
+  computer     attacks-from-the-baseline
+  swings-like  Default
+  serves-like  Default
+  returns-like Default
+  reacts-like  Pro
+  voice        1
+  grunts       never

@@ -1,0 +1,45 @@
+# The sounds of every court: a name, how loud, once or loop, and the clips one of which is played.
+racket-flat-1              1.00 once ball-shot-008-flatpowerless-1.flac ball-shot-009-flatpowerless-3.flac
+racket-flat-2              1.00 once ball-shot-014-flatweak-2.flac ball-shot-015-flatweak-4.flac
+racket-flat-3              1.00 once ball-shot-000-flatmedium-1.flac ball-shot-001-flatmedium-2.flac ball-shot-002-flatmedium-5.flac ball-shot-003-flatmedium-6.flac
+racket-flat-4              1.00 once ball-shot-013-flatstrong-4.flac ball-shot-012-flatstrong-3.flac ball-shot-011-flatstrong-2.flac ball-shot-010-flatstrong-1.flac
+racket-flat-5              1.00 once ball-shot-004-flatpowerfull-1.flac ball-shot-005-flatpowerfull-2.flac ball-shot-006-flatpowerfull-4.flac ball-shot-007-flatpowerfull-5.flac
+racket-topspin-1           1.00 once ball-shot-041-topspinpowerless-1.flac ball-shot-042-topspinpowerless-2.flac ball-shot-043-topspinpowerless-6.flac
+racket-topspin-2           1.00 once ball-shot-048-topspinweak-1.flac ball-shot-049-topspinweak-3.flac
+racket-topspin-3           1.00 once ball-shot-033-topspinmedium-1.flac ball-shot-034-topspinmedium-3.flac ball-shot-035-topspinmedium-4.flac ball-shot-036-topspinmedium-7.flac
+racket-topspin-4           1.00 once ball-shot-044-topspinstrong-1.flac ball-shot-045-topspinstrong-2.flac ball-shot-046-topspinstrong-4.flac ball-shot-047-topspinstrong-6.flac
+racket-topspin-5           1.00 once ball-shot-037-topspinpowerfull-1.flac ball-shot-038-topspinpowerfull-2.flac ball-shot-039-topspinpowerfull-3.flac ball-shot-040-topspinpowerfull-5.flac
+racket-slice-1             1.00 once ball-shot-024-slicepowerless-2.flac ball-shot-025-slicepowerless-3.flac ball-shot-026-slicepowerless-5.flac
+racket-slice-2             1.00 once ball-shot-030-sliceweak-1.flac ball-shot-031-sliceweak-2.flac ball-shot-032-sliceweak-4.flac
+racket-slice-3             1.00 once ball-shot-017-slicemedium-01.flac ball-shot-018-slicemedium-02.flac ball-shot-019-slicemedium-04.flac
+racket-slice-4             1.00 once ball-shot-027-slicestrong-1.flac ball-shot-028-slicestrong-2.flac ball-shot-029-slicestrong-3.flac
+racket-slice-5             1.00 once ball-shot-020-slicepowerfull-02.flac ball-shot-021-slicepowerfull-03.flac ball-shot-022-slicepowerfull-05.flac ball-shot-023-slicepowerfull-06.flac
+racket-drop                0.56 once ball-shot-016-drop.flac
+racket-frame               0.56 once ball-shot-030-sliceweak-1.flac ball-shot-031-sliceweak-2.flac ball-shot-032-sliceweak-4.flac
+net-soft                   0.16 once ball-collision-060-netslow-01.flac
+net-hard                   0.32 once ball-collision-059-netfast-01.flac
+net-sensor                 0.32 once judge-man-french-006-bip-fault-1.flac
+man-1-shot                 1.00 once grunt-man-00-011-shot-09.flac grunt-man-00-010-shot-08.flac grunt-man-00-009-shot-07.flac grunt-man-00-008-shot-06.flac grunt-man-00-007-shot-05.flac grunt-man-00-006-shot-04.flac
+man-1-effort               0.56 once grunt-man-00-000-effort-01.flac grunt-man-00-001-effort-02.flac grunt-man-00-002-effort-03.flac grunt-man-00-003-effort-04.flac grunt-man-00-004-effort-05.flac grunt-man-00-005-effort-17.flac
+man-1-joy                  1.00 once grunt-man-00-021-victory-06.mp3 grunt-man-00-016-victory-01.mp3 grunt-man-00-017-victory-02.mp3 grunt-man-00-018-victory-03.mp3 grunt-man-00-019-victory-04.mp3 grunt-man-00-020-victory-05.mp3
+man-1-rage                 0.32 once grunt-man-00-015-frustration-04.mp3 grunt-man-00-012-frustration-01.mp3 grunt-man-00-013-frustration-02.mp3 grunt-man-00-014-frustration-03.mp3
+man-2-shot                 1.00 once grunt-man-01-006-shot-15.flac grunt-man-01-007-shot-17.flac grunt-man-01-008-shot-18.flac grunt-man-01-009-shot-19.flac grunt-man-01-010-shot-21.flac grunt-man-01-011-shot-23.flac grunt-man-01-012-shot-31.flac grunt-man-01-013-shot-32.flac
+man-2-effort               1.00 once grunt-man-01-000-effort-06.flac grunt-man-01-001-effort-07.flac grunt-man-01-002-effort-08.flac grunt-man-01-003-effort-09.flac grunt-man-01-004-effort-10.flac grunt-man-01-005-effort-18.flac
+man-2-joy                  0.56 once grunt-man-01-018-victory-01.mp3 grunt-man-01-019-victory-02.mp3 grunt-man-01-020-victory-03.mp3 grunt-man-01-021-victory-04.mp3 grunt-man-01-022-victory-05.mp3
+man-2-rage                 0.18 once grunt-man-01-014-frustration-01.mp3 grunt-man-01-015-frustration-02.mp3 grunt-man-01-016-frustration-03.mp3 grunt-man-01-017-frustration-04.mp3
+man-3-shot                 1.00 once grunt-man-02-008-shot-13.flac grunt-man-02-009-shot-14.flac grunt-man-02-010-shot-29.flac grunt-man-02-011-shot-30.flac grunt-man-02-007-shot-11.flac grunt-man-02-006-shot-10.flac
+man-3-effort               1.00 once grunt-man-02-000-effort-12.flac grunt-man-02-001-effort-13.flac grunt-man-02-002-effort-14.flac grunt-man-02-003-effort-15.flac grunt-man-02-004-effort-20.flac grunt-man-02-005-effort-22.flac
+man-3-joy                  0.56 once grunt-man-02-020-victory-05.mp3 grunt-man-02-016-victory-01.mp3 grunt-man-02-017-victory-02.mp3 grunt-man-02-018-victory-03.mp3 grunt-man-02-019-victory-04.mp3
+man-3-rage                 0.18 once grunt-man-02-015-frustration-04.mp3 grunt-man-02-012-frustration-01.mp3 grunt-man-02-013-frustration-02.mp3 grunt-man-02-014-frustration-03.mp3
+woman-1-shot               1.00 once grunt-woman-00-005-shot-01.flac grunt-woman-00-006-shot-05.flac grunt-woman-00-007-shot-12.flac grunt-woman-00-008-shot-17.flac grunt-woman-00-009-shot-18.flac grunt-woman-00-010-shot-19.flac grunt-woman-00-011-shot-20.flac grunt-woman-00-012-shot-21.flac grunt-woman-00-013-shot-22.flac
+woman-1-effort             1.00 once grunt-woman-00-000-effort-01.flac grunt-woman-00-001-effort-02.flac grunt-woman-00-002-effort-03.flac grunt-woman-00-003-effort-26.flac grunt-woman-00-004-effort-33.flac
+woman-1-joy                0.56 once grunt-woman-00-017-victory-01.mp3 grunt-woman-00-018-victory-02.mp3 grunt-woman-00-019-victory-03.mp3 grunt-woman-00-020-victory-04.mp3
+woman-1-rage               0.18 once grunt-woman-00-014-frustration-01.mp3 grunt-woman-00-015-frustration-02.mp3 grunt-woman-00-016-frustration-03.mp3
+woman-2-shot               1.00 once grunt-woman-01-000-shot-23.flac grunt-woman-01-001-shot-24.flac grunt-woman-01-002-shot-25.flac grunt-woman-01-003-shot-26.flac grunt-woman-01-004-shot-27.flac grunt-woman-01-005-shot-28.flac grunt-woman-01-006-shot-30.flac grunt-woman-01-007-shot-31.flac grunt-woman-01-008-shot-32.flac
+woman-2-effort             0.56 once grunt-woman-01-003-shot-26.flac grunt-woman-01-004-shot-27.flac
+woman-2-joy                1.00 once grunt-woman-01-009-victory-01.mp3 grunt-woman-01-010-victory-02.mp3 grunt-woman-01-011-victory-03.mp3 grunt-woman-01-012-victory-04.mp3
+woman-2-rage               0.32 once grunt-woman-01-013-frustration-01.mp3 grunt-woman-01-014-frustration-02.mp3 grunt-woman-01-015-frustration-03.mp3
+woman-3-shot               1.00 once grunt-woman-02-003-shot-02.flac grunt-woman-02-004-shot-03.flac grunt-woman-02-005-shot-07.flac grunt-woman-02-006-shot-08.flac grunt-woman-02-007-shot-09.flac grunt-woman-02-008-shot-10.flac grunt-woman-02-009-shot-13.flac
+woman-3-effort             1.00 once grunt-woman-02-000-effort-07.flac grunt-woman-02-001-effort-08.flac grunt-woman-02-002-effort-09.flac
+woman-3-joy                0.56 once grunt-woman-02-013-victory-01.mp3 grunt-woman-02-014-victory-02.mp3 grunt-woman-02-015-victory-03.mp3 grunt-woman-02-016-victory-04.mp3
+woman-3-rage               0.18 once grunt-woman-02-010-frustration-01.mp3 grunt-woman-02-011-frustration-02.mp3 grunt-woman-02-012-frustration-03.mp3
